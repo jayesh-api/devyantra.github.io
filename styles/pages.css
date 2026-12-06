@@ -1,0 +1,749 @@
+/* DevYantra Design System — Page Layouts & Interactive Stage */
+
+/* =========================================================
+   1. Home Hero & Interactive Cursor Stage (Section 5.4)
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: clip;
+  padding-block: var(--space-12) var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: var(--space-16) var(--space-24);
+  }
+}
+
+.hero__blob-top {
+  position: absolute;
+  top: -110px;
+  right: -90px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: var(--yellow-soft);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__blob-bottom {
+  position: absolute;
+  bottom: -140px;
+  left: -130px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: var(--mist);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-8);
+  }
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.hero__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  padding-top: var(--space-2);
+}
+
+.hero__chip-toggle {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-pop), background-color 0.15s;
+}
+
+.hero__chip-toggle:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+/* Interactive "Noise -> Machine" Stage on Hero Right */
+.yantra-stage {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  border-radius: var(--radius-xl);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+@media (min-width: 960px) {
+  .yantra-stage {
+    min-height: 490px;
+    /* Let shapes bleed visually past the right container edge */
+    margin-right: -48px;
+  }
+}
+
+.yantra-stage__hint {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 var(--yellow);
+  transition: transform 0.15s var(--ease-pop), box-shadow 0.15s var(--ease-pop);
+}
+
+.yantra-stage__hint:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 0 var(--yellow);
+}
+
+.yantra-stage__hint[data-assembled="true"] {
+  background: var(--green-soft);
+}
+
+.yantra-node {
+  position: absolute;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.yantra-node--shape {
+  cursor: grab;
+  z-index: 3;
+  width: var(--shape-size, 96px) !important;
+  height: var(--shape-size, 96px) !important;
+}
+
+@media (min-width: 640px) {
+  .yantra-node--shape {
+    --shape-size: 126px;
+  }
+}
+
+.yantra-node--shape:active {
+  cursor: grabbing;
+}
+
+.yantra-node--noise {
+  pointer-events: none;
+  z-index: 2;
+}
+
+.yantra-node--gear {
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* One-time hero load entrance (under 1.2s per Section 12) */
+.hero-enter {
+  animation: heroSlideIn 0.85s var(--ease-pop) both;
+}
+
+.hero-enter--d1 { animation-delay: 0.08s; }
+.hero-enter--d2 { animation-delay: 0.16s; }
+.hero-enter--d3 { animation-delay: 0.24s; }
+.hero-enter--d4 { animation-delay: 0.32s; }
+
+@keyframes heroSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   2. Section Grids & Asymmetric Compositions
+   ========================================================= */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.section-head__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.grid-2 {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grid-3 {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.audience-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .audience-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+}
+
+.audience-card__shape {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+}
+
+.audience-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* =========================================================
+   3. Ink Hackathon Spotlight Section
+   ========================================================= */
+.spotlight {
+  position: relative;
+  overflow: clip;
+}
+
+.spotlight__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .spotlight__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-12);
+  }
+}
+
+.spotlight__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.spotlight__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 480px;
+}
+
+.mini-stat {
+  background: rgba(255, 249, 237, 0.08);
+  border: 2px solid rgba(255, 249, 237, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.mini-stat strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--yellow);
+}
+
+.mini-stat span {
+  font-size: 0.8125rem;
+  color: var(--blue-soft);
+}
+
+.spotlight__visual {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  justify-items: start;
+}
+
+.spotlight__gears {
+  position: absolute;
+  right: -60px;
+  top: -40px;
+  width: 240px;
+  height: 220px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+@media (max-width: 767px) {
+  .spotlight__gears {
+    width: 150px;
+    right: -40px;
+    top: -20px;
+  }
+}
+
+/* =========================================================
+   4. Shipped Shape-Masked Showcase (Section 11)
+   ========================================================= */
+.shipped-grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .shipped-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .shipped-grid {
+    grid-template-columns: 1.15fr 0.92fr 0.92fr;
+  }
+}
+
+.project-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: transform 0.18s var(--ease-pop), box-shadow 0.18s var(--ease-pop);
+}
+
+.project-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-card);
+}
+
+.project-card__mask-wrap {
+  position: relative;
+  height: 190px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.shape-mask {
+  width: 156px;
+  height: 156px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--ease-pop);
+}
+
+.project-card:hover .shape-mask {
+  transform: scale(1.05) rotate(3deg);
+}
+
+.shape-mask--circle { border-radius: 50%; }
+.shape-mask--squircle { border-radius: 28%; transform: rotate(-6deg); }
+.shape-mask--quarter { border-radius: 12px 100% 12px 12px; }
+
+/* =========================================================
+   5. Voices & Home Join CTA
+   ========================================================= */
+.voices-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .voices-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.join-band {
+  position: relative;
+  overflow: clip;
+}
+
+.join-band__wrap {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .join-band__wrap {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.join-band__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.join-band__visual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+/* =========================================================
+   6. Events & Hackathons Page (Section 10.1 & 10.2)
+   ========================================================= */
+.page-hero {
+  position: relative;
+  padding-block: var(--space-12) var(--space-8);
+  overflow: clip;
+}
+
+.page-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .page-hero__grid {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+}
+
+.filter-bar {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 60;
+  background: var(--cream);
+  border-top: 2px solid var(--mist);
+  border-bottom: 2px solid var(--mist);
+  padding-block: var(--space-3);
+}
+
+.filter-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.filter-bar__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-count {
+  font-weight: 600;
+  color: var(--purple);
+  font-size: 0.9375rem;
+}
+
+.events-zone {
+  padding-block: var(--space-12);
+}
+
+.live-card {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: 6px 6px 0 0 var(--green);
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .live-card {
+    padding: var(--space-8);
+    grid-template-columns: 1.3fr 0.9fr;
+    align-items: center;
+  }
+}
+
+.past-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.past-row {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow 0.15s var(--ease-pop);
+}
+
+.past-row__trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: var(--space-4) var(--space-6);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .past-row__trigger {
+    grid-template-columns: 120px 1.6fr auto auto;
+  }
+}
+
+.past-row__trigger:hover {
+  background: var(--yellow-soft);
+}
+
+.past-row__recap {
+  padding: 0 var(--space-6) var(--space-6);
+  border-top: 2px solid var(--cream);
+  padding-top: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.past-row__recap[hidden] {
+  display: none;
+}
+
+.empty-state {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.notify-band {
+  background: var(--yellow-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .notify-band {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+/* =========================================================
+   7. Community Page
+   ========================================================= */
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.members-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .members-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.member-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: transform 0.18s var(--ease-pop), box-shadow 0.18s var(--ease-pop);
+}
+
+.member-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-card);
+}
+
+.member-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.channel-card {
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* =========================================================
+   8. About Page (Noise -> Machine -> Reality)
+   ========================================================= */
+.story-stages {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .story-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.story-stage {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s var(--ease-pop), box-shadow 0.18s var(--ease-pop), border-color 0.15s;
+}
+
+.story-stage:hover,
+.story-stage[aria-pressed="true"] {
+  border-color: var(--ink);
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-card);
+}
+
+.story-stage__visual {
+  height: 150px;
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.about-machine-demo {
+  background: var(--yellow-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .about-machine-demo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =========================================================
+   9. Join Page
+   ========================================================= */
+.join-layout {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .join-layout {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-12);
+  }
+}
+
+.join-form-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.role-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.join-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
