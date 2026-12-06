@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events &amp; hackathons — DevYantra</title>
+  <meta name="description" content="Browse upcoming hackathons, build nights, and workshops. Open any card to see schedules, prizes, and register inline.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/brand/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- Page Header -->
+    <section class="page-hero section--cream">
+      <div class="container">
+        <div class="page-hero__grid">
+          <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start;">
+            <span class="label-soft">One page · Full details</span>
+            <h1 class="t-h1">Events &amp; <span class="hl hl--yellow">hackathons</span></h1>
+            <p class="lede">
+              Pick an event or hackathon below to open the full schedule, rules, mentors, and registration form right in place.
+            </p>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-4);" aria-hidden="true">
+            <div class="sticker" style="--tilt:-8deg;--size:104px;" id="events-hero-sticker"></div>
+            <svg width="110" height="50" viewBox="0 0 110 50" fill="none">
+              <path d="M6 28 Q 22 2 38 28 T 70 28 T 102 28" stroke="#FF5A87" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Filter Bar -->
+    <div class="filter-bar" role="region" aria-label="Filter events and hackathons">
+      <div class="container">
+        <div class="filter-bar__inner">
+          <div class="filter-bar__pills" id="events-filter-pills">
+            <button class="filter-pill" type="button" data-filter="all" aria-pressed="true" data-magnetic>All</button>
+            <button class="filter-pill" type="button" data-filter="hackathon" aria-pressed="false" data-magnetic>Hackathons</button>
+            <button class="filter-pill" type="button" data-filter="event" aria-pressed="false" data-magnetic>Events</button>
+            <button class="filter-pill" type="button" data-filter="online" aria-pressed="false" data-magnetic>Online</button>
+            <button class="filter-pill" type="button" data-filter="in-person" aria-pressed="false" data-magnetic>In person</button>
+          </div>
+          <div class="filter-count" id="events-result-count" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Now Zone -->
+    <section class="events-zone section--cream" id="live-zone" style="padding-bottom:var(--space-6);">
+      <div class="container">
+        <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-6);">
+          <span class="status-pill status-pill--live"><span class="live-dot" aria-hidden="true"></span>Live now</span>
+          <span class="meta-text">Happening right this hour</span>
+        </div>
+        <div id="live-zone-content"></div>
+      </div>
+    </section>
+
+    <!-- Upcoming Zone -->
+    <section class="events-zone section--cream" id="upcoming-zone" style="padding-top:var(--space-6);">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:var(--space-6);">
+          <div class="section-head__text">
+            <h2 class="t-h2">Upcoming</h2>
+          </div>
+          <span class="meta-text">Click any card to expand full details &amp; register</span>
+        </div>
+        <div class="grid-3" id="upcoming-grid"></div>
+      </div>
+    </section>
+
+    <!-- Past Zone -->
+    <section class="events-zone section--yellow-soft" id="past-zone">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:var(--space-6);">
+          <div class="section-head__text">
+            <h2 class="t-h2">Past <span class="hl hl--pill">recaps</span></h2>
+            <p class="lede">Open any row to see what got shipped and who showed up.</p>
+          </div>
+        </div>
+        <div class="past-list" id="past-list"></div>
+      </div>
+    </section>
+
+    <!-- Notify Me Band -->
+    <section class="section section--cream" id="notify-section">
+      <div class="container">
+        <div class="notify-band">
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+            <h2 class="t-h2">Never miss the next <span class="accent-pink">kickoff</span>.</h2>
+            <p class="lede" style="color:var(--ink);">
+              Drop your email and we will ping you when the next hackathon opens or a weekend workshop lands on the calendar.
+            </p>
+          </div>
+          <form id="events-notify-form" class="form-grid" novalidate>
+            <div class="field" id="notify-email-field">
+              <label class="field__label" for="notify-email">Email address</label>
+              <input class="input" id="notify-email" type="email" placeholder="you@domain.com" autocomplete="email">
+              <div class="field__error" id="notify-email-err"></div>
+            </div>
+            <button class="btn btn--primary" type="submit" data-magnetic>Notify me</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="../scripts/events.js"></script>
+</body>
+</html>

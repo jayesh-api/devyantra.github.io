@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevYantra — Build together, ship together.</title>
+  <meta name="description" content="A community hosting hackathons, workshops, and build sprints that bring developers and students together.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/brand/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- 1. Hero (Cream + Interactive Cursor Stage) -->
+    <section class="hero section--cream">
+      <div class="hero__blob-top" aria-hidden="true"></div>
+      <div class="hero__blob-bottom" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <div class="pill-row hero-enter">
+              <span class="status-pill status-pill--live"><span class="live-dot" aria-hidden="true"></span>DevYantra is live</span>
+              <span class="label-soft">Build together, ship together.</span>
+            </div>
+
+            <h1 class="t-display hero-enter hero-enter--d1">
+              Every great idea starts as <span class="accent-pink">noise</span> in someone’s head.
+            </h1>
+
+            <p class="lede hero-enter hero-enter--d2">
+              It takes the right
+              <button type="button" class="hl hl--yellow hero__chip-toggle" id="hero-machine-chip" data-cursor-label="assemble" data-cursor-accent="yellow" aria-pressed="false">machine</button>
+              to turn that noise into reality. Hackathons, workshops, and build nights for developers and students.
+            </p>
+
+            <div class="hero__actions hero-enter hero-enter--d3">
+              <a class="btn btn--primary btn--lg" href="./join/" data-magnetic data-cursor-label="join" data-cursor-accent="yellow">
+                Join the community
+              </a>
+              <a class="btn--link" href="./events/" data-cursor-label="browse">
+                See upcoming events
+              </a>
+            </div>
+
+            <div class="hero__meta-row hero-enter hero-enter--d4">
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span class="hl--sky">No fluff. Just pure execution.</span>
+            </div>
+          </div>
+
+          <!-- Interactive Noise -> Machine Cursor Stage -->
+          <div class="yantra-stage hero-enter hero-enter--d2" id="yantra-stage" aria-label="Interactive DevYantra shapes playground">
+            <!-- Noise squiggles & dots (scatter softly away from cursor) -->
+            <div class="yantra-node yantra-node--noise" data-base-rot="-8" style="left:64%;top:6%;width:92px;">
+              <svg viewBox="0 0 100 40" fill="none" aria-hidden="true">
+                <path d="M6 24 Q 20 -2 34 24 T 62 24 T 90 24" stroke="#FF5A87" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="yantra-node yantra-node--noise" data-base-rot="10" style="left:76%;top:18%;width:84px;">
+              <svg viewBox="0 0 100 40" fill="none" aria-hidden="true">
+                <path d="M8 22 Q 24 0 40 22 T 72 22 T 96 22" stroke="#4D8DFF" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="yantra-node yantra-node--noise" data-base-rot="-6" style="left:56%;top:16%;width:72px;">
+              <svg viewBox="0 0 100 40" fill="none" aria-hidden="true">
+                <polyline points="8,30 28,10 48,30 68,10 88,30" stroke="#3FDC96" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="yantra-node yantra-node--noise" data-base-rot="0" style="left:82%;top:4%;width:14px;height:14px;border-radius:50%;background:var(--yellow);"></div>
+            <div class="yantra-node yantra-node--noise" data-base-rot="14" style="left:52%;top:8%;width:12px;height:12px;border-radius:28%;background:var(--pink);"></div>
+            <div class="yantra-node yantra-node--noise" data-base-rot="-12" style="left:90%;top:29%;width:12px;height:12px;border-radius:50%;background:var(--green);"></div>
+
+            <!-- Core 4 DevYantra Shapes (Draggable + Snap to 2x2 Logo Machine) -->
+            <!-- 1. Pink Circle (Ping) -->
+            <div class="yantra-node yantra-node--shape"
+                 data-base-rot="-4"
+                 data-grid-row="0" data-grid-col="0" data-snap-rot="0"
+                 data-cursor-label="drag" data-cursor-accent="pink"
+                 style="left:16%;top:16%;width:126px;height:126px;"
+                 title="Ping — drag me">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="#FF5A87"/>
+                <g data-face-gaze fill="none" stroke="#14123A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M40 53q8 9 16 0M66 53q8 9 16 0M46 72q15 16 30 0"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 2. Yellow Quarter-Circle (Quad) -->
+            <div class="yantra-node yantra-node--shape"
+                 data-base-rot="8"
+                 data-grid-row="0" data-grid-col="1" data-snap-rot="0"
+                 data-cursor-label="drag" data-cursor-accent="yellow"
+                 style="left:60%;top:11%;width:126px;height:126px;"
+                 title="Quad — drag me">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M12 108V12A96 96 0 0 1 108 108Z" fill="#FFC53D" stroke="#FFC53D" stroke-width="8" stroke-linejoin="round"/>
+                <circle cx="42" cy="68" r="10" fill="#fff"/>
+                <circle cx="72" cy="62" r="10" fill="#fff"/>
+                <circle data-pupil="true" data-max="3.5" cx="44" cy="66" r="4.5" fill="#14123A"/>
+                <circle data-pupil="true" data-max="3.5" cx="74" cy="60" r="4.5" fill="#14123A"/>
+                <path d="M48 89h14" fill="none" stroke="#14123A" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- 3. Blue Squircle (Pixel) -->
+            <div class="yantra-node yantra-node--shape"
+                 data-base-rot="-12"
+                 data-grid-row="1" data-grid-col="0" data-snap-rot="0"
+                 data-cursor-label="drag" data-cursor-accent="blue"
+                 style="left:14%;top:50%;width:126px;height:126px;"
+                 title="Pixel — drag me">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <rect x="8" y="8" width="104" height="104" rx="30" fill="#4D8DFF"/>
+                <g data-face-gaze fill="none" stroke="#14123A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle data-pupil="true" data-max="3" cx="46" cy="54" r="4.5" fill="#14123A" stroke="none"/>
+                  <path d="M66 56q8 -8 16 0"/>
+                  <path d="M46 72q15 16 30 0"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 4. Green Triangle (Delta) -->
+            <div class="yantra-node yantra-node--shape"
+                 data-base-rot="11"
+                 data-grid-row="1" data-grid-col="1" data-snap-rot="0"
+                 data-cursor-label="drag" data-cursor-accent="green"
+                 style="left:56%;top:46%;width:130px;height:130px;"
+                 title="Delta — drag me">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M60 14L108 104H12Z" fill="#3FDC96" stroke="#3FDC96" stroke-width="10" stroke-linejoin="round"/>
+                <g data-face-gaze fill="none" stroke="#14123A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle data-pupil="true" data-max="2.8" cx="48" cy="70" r="4.2" fill="#14123A" stroke="none"/>
+                  <circle data-pupil="true" data-max="2.8" cx="72" cy="70" r="4.2" fill="#14123A" stroke="none"/>
+                  <ellipse cx="60" cy="86" rx="5.5" ry="6.5" fill="#14123A" stroke="none"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Interlocking Gears (scroll + cursor reactive) -->
+            <div class="yantra-node yantra-node--gear" data-gear-cluster style="right:-12px;bottom:14px;width:184px;height:150px;" data-cursor-label="spin">
+              <div data-gear data-gear-ratio="1" style="position:absolute;left:0;bottom:0;width:96px;height:96px;">
+                <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" style="color:#FF5A87">
+                  <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="12"/>
+                  <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="10" stroke-dasharray="8.4 12.54"/>
+                </svg>
+              </div>
+              <div data-gear data-gear-ratio="-1.5" style="position:absolute;left:76px;bottom:48px;width:68px;height:68px;">
+                <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" style="color:#4D8DFF">
+                  <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="12"/>
+                  <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="10" stroke-dasharray="8.4 12.54"/>
+                </svg>
+              </div>
+              <div data-gear data-gear-ratio="1.9" style="position:absolute;left:122px;bottom:8px;width:54px;height:54px;">
+                <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" style="color:#3FDC96">
+                  <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="12"/>
+                  <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="10" stroke-dasharray="8.4 12.54"/>
+                </svg>
+              </div>
+            </div>
+
+            <button type="button" class="yantra-stage__hint" id="yantra-stage-toggle" data-assembled="false" data-cursor-label="click">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              Drag shapes or assemble machine
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Who it's for (2 audience cards ONLY per v1 Section 10.3) -->
+    <section class="section section--cream" style="padding-top:var(--space-8);">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="t-h2">Built for people who <span class="hl hl--yellow">make</span> things.</h2>
+            <p class="lede">Whether you write production code all week or just cloned your first repository, you belong at the build table.</p>
+          </div>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card audience-card--dev" data-cursor-accent="blue">
+            <div>
+              <div class="audience-card__shape" aria-hidden="true">
+                <div style="width:54px;height:54px;background:var(--blue);border-radius:28%;transform:rotate(-8deg);"></div>
+              </div>
+              <h3 class="t-h3" style="margin-top:var(--space-4);">For developers</h3>
+              <p style="margin-top:var(--space-2);color:var(--ink);">
+                Focused weekend sprints, CLI &amp; systems workshops, and honest technical discussions without buzzwords or recruiting pitches.
+              </p>
+            </div>
+            <div class="audience-card__foot">
+              <a class="btn--link" href="./events/">Browse sprint nights</a>
+              <span class="tag-pill tag-pill--yellow">Code &amp; ship</span>
+            </div>
+          </article>
+
+          <article class="audience-card audience-card--student" data-cursor-accent="green">
+            <div>
+              <div class="audience-card__shape" aria-hidden="true">
+                <svg width="58" height="58" viewBox="0 0 100 100">
+                  <polygon points="50,12 92,88 8,88" fill="#3FDC96" stroke="#3FDC96" stroke-width="10" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 class="t-h3" style="margin-top:var(--space-4);">For students</h3>
+              <p style="margin-top:var(--space-2);color:var(--ink);">
+                No experience needed. Bring curiosity, match into a friendly team, debug side by side with mentors, and leave with something live.
+              </p>
+            </div>
+            <div class="audience-card__foot">
+              <a class="btn--link" href="./events/#student-demo-circle">See student circles</a>
+              <span class="tag-pill tag-pill--pink">Beginner friendly</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What's on now (yellow-soft band, next 3 items linking to /events/#slug) -->
+    <section class="section section--yellow-soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="t-h2">What’s on <span class="hl hl--pill">next</span></h2>
+            <p class="lede">Every hackathon and meetup lives on one page. Open any card to see the full schedule and register inline.</p>
+          </div>
+          <a class="btn btn--secondary" href="./events/" data-magnetic>See all events</a>
+        </div>
+
+        <div class="grid-3" id="home-upcoming-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Hackathon Spotlight (INK dark section) -->
+    <section class="section section--ink on-ink spotlight">
+      <div class="spotlight__gears" data-gear-cluster aria-hidden="true">
+        <div data-gear data-gear-ratio="1" style="position:absolute;right:54px;top:14px;width:136px;height:136px;">
+          <svg viewBox="0 0 100 100" fill="none" style="color:#FF5A87">
+            <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="12"/>
+            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="10" stroke-dasharray="8.4 12.54"/>
+          </svg>
+        </div>
+        <div data-gear data-gear-ratio="-1.5" style="position:absolute;right:12px;top:114px;width:84px;height:84px;">
+          <svg viewBox="0 0 100 100" fill="none" style="color:#FFC53D">
+            <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="12"/>
+            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="10" stroke-dasharray="8.4 12.54"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="spotlight__grid">
+          <div class="spotlight__copy">
+            <div class="pill-row">
+              <span class="status-pill status-pill--live">Registration open</span>
+              <span class="label-soft" style="color:var(--yellow);">14–15 Dec 2026 · Hybrid</span>
+            </div>
+
+            <h2 class="t-h1">
+              Winter Yantra Hack: <span class="accent-pink">36 hours</span> of pure building.
+            </h2>
+
+            <p class="lede">
+              Skip the 20-slide pitch deck. Bring a working prototype, local-first utility, or hardware contraption to the Pune hub or build online with your squad.
+            </p>
+
+            <div class="spotlight__stats">
+              <div class="mini-stat">
+                <strong>36 hrs</strong>
+                <span>Build sprint</span>
+              </div>
+              <div class="mini-stat">
+                <strong>1–4</strong>
+                <span>Team size</span>
+              </div>
+              <div class="mini-stat">
+                <strong>₹1.2L</strong>
+                <span>Prize pool</span>
+              </div>
+            </div>
+
+            <div class="hero__actions">
+              <a class="btn btn--on-ink btn--lg" href="./events/#winter-yantra-hack" data-magnetic data-cursor-label="open" data-cursor-accent="pink">
+                Open hackathon details
+              </a>
+              <a class="btn--link" href="./join/">Need a team? Join Discord</a>
+            </div>
+          </div>
+
+          <div class="spotlight__visual" id="home-spotlight-visual"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Shipped (Cream, shape-masked projects) -->
+    <section class="section section--cream">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="t-h2">Shipped at <span class="accent-pink">DevYantra</span></h2>
+            <p class="lede">Real software and hardware started inside weekend build rooms and still maintained by the crew.</p>
+          </div>
+          <a class="btn btn--secondary" href="./community/#shipped" data-magnetic>See community builds</a>
+        </div>
+
+        <div class="shipped-grid" id="home-shipped-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Voices (Blue-soft testimonial cards) -->
+    <section class="section section--cream" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="t-h2">From the <span class="hl hl--yellow">build tables</span></h2>
+          </div>
+        </div>
+
+        <div class="voices-grid" id="home-voices-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Final Join CTA (Join Pill with overlapping Ping & Pixel stickers) -->
+    <section class="section section--cream join-band" style="padding-top:var(--space-8);">
+      <div class="container">
+        <div class="join-band__wrap">
+          <div class="join-band__copy">
+            <h2 class="t-h1">
+              Build with <span class="hl hl--pill">people</span> who ship.
+            </h2>
+            <p class="lede">
+              Grab a spot in the community directory, get notified before hackathon slots fill up, and find teammates before kickoff.
+            </p>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="join-band__visual" id="home-join-visual"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="./scripts/home.js"></script>
+</body>
+</html>

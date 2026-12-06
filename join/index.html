@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the community — DevYantra</title>
+  <meta name="description" content="Join the DevYantra community of developers and students. Get invites to hackathons, Build Saturdays, and open-source sprints.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/brand/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="section section--cream">
+      <div class="container">
+        <div class="join-layout">
+          <div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start;margin-bottom:var(--space-8);">
+              <span class="status-pill status-pill--live"><span class="live-dot" aria-hidden="true"></span>Open to all builders</span>
+              <h1 class="t-h1">Join <span class="hl hl--yellow">DevYantra</span></h1>
+              <p class="lede">
+                Tell us a tiny bit about what you enjoy building. We will send your Discord table invite and upcoming hackathon dates.
+              </p>
+            </div>
+
+            <div class="join-form-card" id="join-form-container">
+              <form class="form-grid" id="join-community-form" novalidate>
+                <div class="field" id="join-name-field">
+                  <label class="field__label" for="join-name">Full name</label>
+                  <input class="input" id="join-name" name="name" type="text" placeholder="Riya Patwardhan" autocomplete="name">
+                  <div class="field__error"></div>
+                </div>
+
+                <div class="field" id="join-email-field">
+                  <label class="field__label" for="join-email">Email address</label>
+                  <input class="input" id="join-email" name="email" type="email" placeholder="you@domain.com" autocomplete="email">
+                  <span class="field__helper">We only send event invites and Discord links — never spam.</span>
+                  <div class="field__error"></div>
+                </div>
+
+                <div class="field">
+                  <span class="field__label">I am a</span>
+                  <div class="role-pills" role="radiogroup" aria-label="Role">
+                    <button type="button" class="filter-pill" data-role="student" aria-pressed="true">Student</button>
+                    <button type="button" class="filter-pill" data-role="developer" aria-pressed="false">Developer</button>
+                    <button type="button" class="filter-pill" data-role="other" aria-pressed="false">Designer / Tinkerer</button>
+                  </div>
+                  <input type="hidden" name="role" id="join-role" value="student">
+                </div>
+
+                <div class="field" id="join-org-field">
+                  <label class="field__label" for="join-org">College, city, or workplace</label>
+                  <input class="input" id="join-org" name="org" type="text" placeholder="Pune · Second-year CS or Indie dev">
+                  <div class="field__error"></div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="join-focus">What do you want to build or learn next? (optional)</label>
+                  <textarea class="textarea" id="join-focus" name="focus" placeholder="CLI tools in Rust, local-first web apps, or finding my first hackathon squad..."></textarea>
+                </div>
+
+                <div class="field" id="join-agree-field">
+                  <label class="checkbox-row">
+                    <input class="checkbox-input" type="checkbox" id="join-agree" name="agree">
+                    <span style="font-size:0.9375rem;">
+                      I agree to keep build spaces welcoming, helpful, and respectful (our builder code of conduct).
+                    </span>
+                  </label>
+                  <div class="field__error"></div>
+                </div>
+
+                <div>
+                  <button class="btn btn--primary btn--lg" type="submit" data-magnetic data-cursor-label="join">
+                    Join the community
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <aside class="join-side">
+            <div class="card" style="background:var(--yellow-soft);padding:var(--space-8);">
+              <div style="display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4);">
+                <div class="sticker" style="--tilt:-8deg;--size:76px;" id="join-ping-sticker"></div>
+                <div>
+                  <h2 class="t-h3">What happens next</h2>
+                  <div class="meta-text">Takes less than two minutes</div>
+                </div>
+              </div>
+
+              <ol class="timeline" style="margin-top:var(--space-4);">
+                <li class="timeline__item">
+                  <span class="timeline__node" aria-hidden="true"></span>
+                  <div style="font-weight:700;">Instant member pass</div>
+                  <div class="meta-text">Your Discord invite and starter rooms show up right away.</div>
+                </li>
+                <li class="timeline__item">
+                  <span class="timeline__node" aria-hidden="true"></span>
+                  <div style="font-weight:700;">Pick a channel or table</div>
+                  <div class="meta-text">Say hi in #introductions or hop into #team-finder before Winter Yantra Hack.</div>
+                </li>
+                <li class="timeline__item">
+                  <span class="timeline__node" aria-hidden="true"></span>
+                  <div style="font-weight:700;">Ship on Saturday</div>
+                  <div class="meta-text">Show up for 4 hours, build alongside friends, and demo something live.</div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="card" style="background:var(--blue-soft);padding:var(--space-6);">
+              <div style="width:220px;margin-bottom:var(--space-3);" id="join-avatars"></div>
+              <p style="font-weight:600;color:var(--ink);">120+ developers and students already building together.</p>
+              <a class="btn--link" href="../events/" style="margin-top:var(--space-2);">Or pick an upcoming event first</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="../scripts/join.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — DevYantra</title>
+  <meta name="description" content="Why DevYantra exists: turning raw ideas from noise into working tools through a builder-first community.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/brand/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="page-hero section--cream">
+      <div class="container">
+        <div class="page-hero__grid">
+          <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start;">
+            <span class="label-soft">Dev (developer) + Yantra (machine)</span>
+            <h1 class="t-h1">The right <span class="hl hl--yellow">machine</span> for ideas that stay up late.</h1>
+            <p class="lede">
+              DevYantra started around a simple conviction: great tools rarely begin inside pitch decks. They begin as messy curiosity in someone’s head and become real when builders share a table.
+            </p>
+            <span class="hl--sky">No fluff. Just pure execution.</span>
+          </div>
+
+          <div style="display:grid;place-items:center;">
+            <img src="../assets/brand/devyantra-icon-transparent.png" alt="DevYantra 2 by 2 shape mark" width="220" height="220" style="width:200px;height:200px;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Noise -> Machine -> Reality Interactive Story -->
+    <section class="section section--cream" style="padding-top:var(--space-6);">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="t-h2">From <span class="accent-pink">noise</span> to reality</h2>
+            <p class="lede">Click any stage below to see how DevYantra turns rough thoughts into shipped code.</p>
+          </div>
+        </div>
+
+        <div class="story-stages" id="about-stages">
+          <button type="button" class="story-stage" data-stage="noise" aria-pressed="true" data-cursor-accent="pink">
+            <div class="story-stage__visual" aria-hidden="true">
+              <svg width="160" height="90" viewBox="0 0 160 90" fill="none">
+                <path d="M10 34 Q 26 8 42 34 T 74 34 T 106 34" stroke="#FF5A87" stroke-width="7" stroke-linecap="round"/>
+                <path d="M44 64 Q 60 38 76 64 T 108 64 T 140 64" stroke="#4D8DFF" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="132" cy="24" r="7" fill="#FFC53D"/>
+                <circle cx="26" cy="70" r="6" fill="#3FDC96"/>
+              </svg>
+            </div>
+            <span class="tag-pill tag-pill--pink">Stage 1 · Noise</span>
+            <h3 class="t-h3">Raw ideas &amp; late-night notes</h3>
+            <p style="color:var(--purple);">Unfinished sketches, half-broken scripts, and “what if we fixed this annoyance?” energy.</p>
+          </button>
+
+          <button type="button" class="story-stage" data-stage="machine" aria-pressed="false" data-cursor-accent="yellow">
+            <div class="story-stage__visual" data-gear-cluster aria-hidden="true">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div data-gear data-gear-ratio="1" style="width:76px;height:76px;">
+                  <svg viewBox="0 0 100 100" fill="none" style="color:#FF5A87">
+                    <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="12"/>
+                    <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="10" stroke-dasharray="8.4 12.54"/>
+                  </svg>
+                </div>
+                <div data-gear data-gear-ratio="-1.4" style="width:56px;height:56px;margin-top:-24px;">
+                  <svg viewBox="0 0 100 100" fill="none" style="color:#4D8DFF">
+                    <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="12"/>
+                    <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="10" stroke-dasharray="8.4 12.54"/>
+                  </svg>
+                </div>
+                <div data-gear data-gear-ratio="1.8" style="width:46px;height:46px;margin-top:24px;">
+                  <svg viewBox="0 0 100 100" fill="none" style="color:#3FDC96">
+                    <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="12"/>
+                    <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="10" stroke-dasharray="8.4 12.54"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <span class="tag-pill tag-pill--yellow">Stage 2 · Machine</span>
+            <h3 class="t-h3">The community yantra</h3>
+            <p style="color:var(--purple);">Build Saturdays, paired debugging, honest feedback, and peers who unblock your PR.</p>
+          </button>
+
+          <button type="button" class="story-stage" data-stage="reality" aria-pressed="false" data-cursor-accent="green">
+            <div class="story-stage__visual" aria-hidden="true">
+              <div style="display:grid;grid-template-columns:44px 44px;gap:8px;">
+                <div style="width:44px;height:44px;border-radius:50%;background:var(--pink);"></div>
+                <div style="width:44px;height:44px;border-radius:4px 100% 4px 4px;background:var(--yellow);"></div>
+                <div style="width:44px;height:44px;border-radius:28%;background:var(--blue);"></div>
+                <svg width="44" height="44" viewBox="0 0 100 100">
+                  <polygon points="50,12 92,88 8,88" fill="#3FDC96" stroke="#3FDC96" stroke-width="10" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <span class="tag-pill tag-pill--green">Stage 3 · Reality</span>
+            <h3 class="t-h3">Building blocks that ship</h3>
+            <p style="color:var(--purple);">Working URLs, open-source packages, CLI binaries, and teams ready for the next build.</p>
+          </button>
+        </div>
+
+        <div class="about-machine-demo" style="margin-top:var(--space-8);" id="about-stage-detail"></div>
+      </div>
+    </section>
+
+    <!-- Ink Principles Section -->
+    <section class="section section--ink on-ink">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;gap:var(--space-8);">
+          <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+            <span class="label-soft" style="color:var(--yellow);">How we run rooms</span>
+            <h2 class="t-h1">Serious about <span class="hl hl--pill">shipping</span>, never stuffy.</h2>
+            <p class="lede">
+              Every meetup follows three simple ground rules so students feel welcome and seasoned devs never feel their evening was wasted.
+            </p>
+          </div>
+
+          <div style="display:grid;gap:var(--space-4);">
+            <div style="background:rgba(255,249,237,0.08);border-radius:var(--radius-lg);padding:var(--space-6);">
+              <h3 class="t-h3" style="color:var(--pink);">1. Working demos beat slide decks</h3>
+              <p style="color:var(--blue-soft);margin-top:6px;">Show localhost, a terminal session, or a breadboard over five bullet-point slides.</p>
+            </div>
+            <div style="background:rgba(255,249,237,0.08);border-radius:var(--radius-lg);padding:var(--space-6);">
+              <h3 class="t-h3" style="color:var(--yellow);">2. Teach with questions, never grab keyboards</h3>
+              <p style="color:var(--blue-soft);margin-top:6px;">Mentors guide you through the stack trace so you own the fix.</p>
+            </div>
+            <div style="background:rgba(255,249,237,0.08);border-radius:var(--radius-lg);padding:var(--space-6);">
+              <h3 class="t-h3" style="color:var(--green);">3. Everyone is welcome at hour zero</h3>
+              <p style="color:var(--blue-soft);margin-top:6px;">No gatekeeping by college tier, job title, or favorite framework.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organizers -->
+    <section class="section section--cream">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="t-h2">Who keeps the <span class="hl hl--yellow">lights on</span></h2>
+          </div>
+          <a class="btn btn--primary" href="../join/" data-magnetic>Build with us</a>
+        </div>
+        <div class="members-grid" id="about-team-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="../scripts/about.js"></script>
+</body>
+</html>

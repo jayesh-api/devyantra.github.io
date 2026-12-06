@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — DevYantra</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="section section--cream">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;">
+          <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start;">
+            <span class="tag-pill tag-pill--pink">404 · Broken link</span>
+            <h1 class="t-h1">This page has a <span class="hl hl--yellow">bug</span>.</h1>
+            <p class="lede">
+              We could not find the URL you asked for. Try heading back home or checking the live events list.
+            </p>
+            <div class="pill-row">
+              <a class="btn btn--primary" href="./" data-magnetic>Back to home</a>
+              <a class="btn btn--secondary" href="./events/">Browse events</a>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;gap:var(--space-6);" id="notfound-art"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initShell } from './scripts/shell.js';
+    import { COMPUTER_SVGS, stickerSvg } from './scripts/svg-kit.js';
+    initShell({ activePage: '', basePath: '.' });
+    const mount = document.getElementById('notfound-art');
+    if (mount) {
+      mount.innerHTML = `
+        <div class="sticker" style="--tilt:-8deg;--size:150px;">${stickerSvg('delta', { mood: 'stressed', decorative: false, label: 'Delta looking stressed by a 404 bug' })}</div>
+        <div style="width:150px;">${COMPUTER_SVGS.brackets}</div>
+      `;
+    }
+  </script>
+</body>
+</html>
