@@ -13,8 +13,6 @@ if (heroStickerMount) {
 
 const CARDS = [
   {
-    kind: 'hackathon',
-    formats: ['online', 'in-person'],
     palette: 'sunrise',
     visual: 'rocket',
     badge: 'Hackathons',
@@ -23,8 +21,6 @@ const CARDS = [
     pill: 'Coming soon'
   },
   {
-    kind: 'event',
-    formats: ['online', 'in-person'],
     palette: 'mint',
     visual: 'laptop',
     badge: 'Events & meetups',
@@ -34,25 +30,10 @@ const CARDS = [
   }
 ];
 
-const filterButtons = Array.from(document.querySelectorAll('#events-filter-pills .filter-pill'));
 const grid = document.getElementById('coming-soon-grid');
-const countEl = document.getElementById('events-result-count');
-
-let activeFilter = 'all';
-
-function renderComingSoon() {
-  const visible = CARDS.filter((c) => {
-    if (activeFilter === 'all') return true;
-    if (activeFilter === 'hackathon') return c.kind === 'hackathon';
-    if (activeFilter === 'event') return c.kind === 'event';
-    return c.formats.includes(activeFilter);
-  });
-
-  countEl.textContent = '0 scheduled · Coming soon';
-
-  grid.innerHTML = visible
-    .map(
-      (c) => `
+if (grid) {
+  grid.innerHTML = CARDS.map(
+    (c) => `
       <article class="card" style="padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-4);">
         <div class="event-card__cover band-card" style="min-height:170px;">
           ${bandsSvg(c.palette)}
@@ -78,19 +59,8 @@ function renderComingSoon() {
         </div>
       </article>
     `
-    )
-    .join('');
+  ).join('');
 }
-
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    activeFilter = btn.dataset.filter;
-    filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    renderComingSoon();
-  });
-});
-
-renderComingSoon();
 
 // Notify me form validation
 const notifyForm = document.getElementById('events-notify-form');

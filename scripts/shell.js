@@ -1,5 +1,5 @@
 // DevYantra — Shared Navigation, Mobile Sheet, Ink Footer & Toast Manager
-import { gearSvg, stickerSvg, UI_ICONS } from './svg-kit.js';
+import { gearSvg, UI_ICONS } from './svg-kit.js';
 import { LINKS } from './data.js';
 import { initCursorSystem, spawnSparkBurst } from './cursor.js';
 
@@ -125,21 +125,8 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
       </ul>
 
       <div class="mobile-sheet__foot">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:50px;flex-shrink:0;" aria-hidden="true">${stickerSvg('ping', { mood: 'happy' })}</div>
-          <div style="font-size:0.875rem;color:var(--purple);line-height:1.35;">
-            <strong style="color:var(--ink);display:block;">Build together, ship together.</strong>
-            Join developers &amp; students in the community.
-          </div>
-        </div>
-        <a class="btn btn--primary" href="${basePath}/join/" style="width:100%;">Join the community</a>
-        <div class="mobile-sheet__socials">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="tag-pill tag-pill--green" href="${LINKS.whatsapp}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">WhatsApp</a>
-            <a class="tag-pill tag-pill--pink" href="${LINKS.instagram}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Instagram</a>
-          </div>
-          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        </div>
+        <a class="btn btn--primary btn--lg" href="${basePath}/join/">Join the community</a>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     `;
     document.body.appendChild(sheet);
