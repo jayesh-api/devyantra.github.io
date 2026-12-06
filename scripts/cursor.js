@@ -387,7 +387,9 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
     hintBtn.addEventListener('click', () => setAssembled(!assembled, true));
   }
 
-  // Pointer drag for core 4 shapes
+  // Pointer drag + touch tap interaction for core 4 shapes
+  let movedDistance = 0;
+
   nodes.forEach((node) => {
     if (!node.classList.contains('yantra-node--shape')) return;
 
@@ -395,6 +397,7 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
       e.preventDefault();
       if (assembled) setAssembled(false, false);
       draggingNode = node;
+      movedDistance = 0;
       const s = state.get(node);
       dragStartX = e.clientX;
       dragStartY = e.clientY;
@@ -405,13 +408,34 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
     });
   });
 
+  // Tap/click gears to spin + burst
+  const gearCluster = stageEl.querySelector('.yantra-node--gear');
+  gearCluster?.addEventListener('click', (e) => {
+    const r = gearCluster.getBoundingClientRect();
+    spawnSparkBurst(r.left + r.width / 2, r.top + r.height / 2, 4);
+    gearCluster.querySelectorAll('[data-gear]').forEach((g) => {
+      const ratio = parseFloat(g.dataset.gearRatio || '1');
+      const cur = parseFloat((g.style.transform.match(/-?\d+(\.\d+)?/) || ['0'])[0]);
+      g.style.transition = 'transform 0.45s cubic-bezier(.34, 1.56, .64, 1)';
+      g.style.transform = `rotate(${(cur + 90 * ratio).toFixed(1)}deg)`;
+      setTimeout(() => {
+        g.style.transition = '';
+      }, 460);
+    });
+  });
+
   window.addEventListener('pointermove', (e) => {
     const rect = stageEl.getBoundingClientRect();
 
     if (draggingNode) {
       const s = state.get(draggingNode);
-      s.dragX = Math.max(-140, Math.min(140, dragBaseX + (e.clientX - dragStartX)));
-      s.dragY = Math.max(-140, Math.min(140, dragBaseY + (e.clientY - dragStartY)));
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      movedDistance = Math.max(movedDistance, Math.hypot(dx, dy));
+      const limitX = Math.max(85, stageEl.clientWidth * 0.34);
+      const limitY = Math.max(85, stageEl.clientHeight * 0.32);
+      s.dragX = Math.max(-limitX, Math.min(limitX, dragBaseX + dx));
+      s.dragY = Math.max(-limitY, Math.min(limitY, dragBaseY + dy));
       return;
     }
 
@@ -482,7 +506,17 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
 
   window.addEventListener('pointerup', () => {
     if (!draggingNode) return;
-    draggingNode.style.zIndex = '';
+    const node = draggingNode;
+    node.style.zIndex = '';
+    if (movedDistance < 8) {
+      const s = state.get(node);
+      const r = node.getBoundingClientRect();
+      spawnSparkBurst(r.left + r.width / 2, r.top + r.height / 2, 4);
+      s.targetRot = parseFloat(node.dataset.baseRot || '0') + (Math.random() > 0.5 ? 18 : -18);
+      setTimeout(() => {
+        if (!assembled) s.targetRot = parseFloat(node.dataset.baseRot || '0');
+      }, 240);
+    }
     draggingNode = null;
   });
 

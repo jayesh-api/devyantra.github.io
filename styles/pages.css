@@ -92,7 +92,7 @@
 .yantra-stage {
   position: relative;
   width: 100%;
-  min-height: 380px;
+  min-height: 360px;
   border-radius: var(--radius-xl);
   user-select: none;
   touch-action: pan-y;
@@ -108,27 +108,43 @@
 
 .yantra-stage__hint {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
   z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 6px 14px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
   background: var(--white);
   border: 2px solid var(--ink);
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--ink);
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 4px 4px 0 0 var(--yellow);
   transition: transform 0.15s var(--ease-pop), box-shadow 0.15s var(--ease-pop);
 }
 
+@media (min-width: 640px) {
+  .yantra-stage__hint {
+    left: 8px;
+    bottom: 8px;
+    transform: none;
+  }
+}
+
 .yantra-stage__hint:hover {
   transform: translate(-1px, -1px);
   box-shadow: 6px 6px 0 0 var(--yellow);
+}
+
+@media (max-width: 639px) {
+  .yantra-stage__hint:hover {
+    transform: translateX(-50%) translateY(-1px);
+  }
 }
 
 .yantra-stage__hint[data-assembled="true"] {
@@ -143,9 +159,10 @@
 
 .yantra-node--shape {
   cursor: grab;
+  touch-action: none;
   z-index: 3;
-  width: var(--shape-size, 96px) !important;
-  height: var(--shape-size, 96px) !important;
+  width: var(--shape-size, 90px) !important;
+  height: var(--shape-size, 90px) !important;
 }
 
 @media (min-width: 640px) {
@@ -166,6 +183,20 @@
 .yantra-node--gear {
   z-index: 2;
   cursor: pointer;
+  touch-action: manipulation;
+  right: -6px;
+  bottom: 58px;
+  width: 132px;
+  height: 108px;
+}
+
+@media (min-width: 640px) {
+  .yantra-node--gear {
+    right: -12px;
+    bottom: 14px;
+    width: 184px;
+    height: 150px;
+  }
 }
 
 /* One-time hero load entrance (under 1.2s per Section 12) */
@@ -332,7 +363,7 @@
 
 .spotlight__grid {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: grid;
   gap: var(--space-8);
   align-items: center;
@@ -389,19 +420,23 @@
 
 .spotlight__gears {
   position: absolute;
-  right: -60px;
-  top: -40px;
-  width: 240px;
-  height: 220px;
+  right: -28px;
+  bottom: -28px;
+  width: 136px;
+  height: 124px;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.6;
+  z-index: 1;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 960px) {
   .spotlight__gears {
-    width: 150px;
-    right: -40px;
-    top: -20px;
+    top: -40px;
+    bottom: auto;
+    right: -60px;
+    width: 240px;
+    height: 220px;
+    opacity: 0.9;
   }
 }
 

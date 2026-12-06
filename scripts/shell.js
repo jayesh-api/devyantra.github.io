@@ -1,5 +1,5 @@
 // DevYantra — Shared Navigation, Mobile Sheet, Ink Footer & Toast Manager
-import { gearSvg, UI_ICONS } from './svg-kit.js';
+import { gearSvg, stickerSvg, UI_ICONS } from './svg-kit.js';
 import { LINKS } from './data.js';
 import { initCursorSystem, spawnSparkBurst } from './cursor.js';
 
@@ -86,6 +86,15 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
     sheet.setAttribute('aria-label', 'Site menu');
+
+    const shapeDots = {
+      home: `<span class="mobile-sheet__dot" style="border-radius:50%;background:var(--pink);" aria-hidden="true"></span>`,
+      events: `<span class="mobile-sheet__dot" style="border-radius:3px 100% 3px 3px;background:var(--yellow);" aria-hidden="true"></span>`,
+      community: `<span class="mobile-sheet__dot" style="border-radius:28%;background:var(--blue);" aria-hidden="true"></span>`,
+      companies: `<svg class="mobile-sheet__dot" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,2 18,18 2,18" fill="#3FDC96" stroke="#3FDC96" stroke-width="3" stroke-linejoin="round"/></svg>`,
+      about: `<span class="mobile-sheet__dot" style="border-radius:50%;background:var(--purple);" aria-hidden="true"></span>`
+    };
+
     sheet.innerHTML = `
       <div class="mobile-sheet__head">
         <a class="nav-logo" href="${basePath}/">
@@ -97,19 +106,40 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
       </div>
 
       <ul class="mobile-sheet__links">
-        <li><a class="mobile-sheet__link" href="${basePath}/" ${activePage === 'home' ? 'aria-current="page"' : ''}>Home</a></li>
+        <li>
+          <a class="mobile-sheet__link" href="${basePath}/" ${activePage === 'home' ? 'aria-current="page"' : ''}>
+            ${shapeDots.home}<span>Home</span>
+          </a>
+        </li>
         ${navItems
           .map(
             (item) => `
-          <li><a class="mobile-sheet__link" href="${item.href}" ${activePage === item.id ? 'aria-current="page"' : ''}>${item.label}</a></li>
+          <li>
+            <a class="mobile-sheet__link" href="${item.href}" ${activePage === item.id ? 'aria-current="page"' : ''}>
+              ${shapeDots[item.id] || shapeDots.about}<span>${item.label}</span>
+            </a>
+          </li>
         `
           )
           .join('')}
       </ul>
 
       <div class="mobile-sheet__foot">
-        <a class="btn btn--primary btn--lg" href="${basePath}/join/">Join the community</a>
-        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:50px;flex-shrink:0;" aria-hidden="true">${stickerSvg('ping', { mood: 'happy' })}</div>
+          <div style="font-size:0.875rem;color:var(--purple);line-height:1.35;">
+            <strong style="color:var(--ink);display:block;">Build together, ship together.</strong>
+            Join developers &amp; students in the community.
+          </div>
+        </div>
+        <a class="btn btn--primary" href="${basePath}/join/" style="width:100%;">Join the community</a>
+        <div class="mobile-sheet__socials">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="tag-pill tag-pill--green" href="${LINKS.whatsapp}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">WhatsApp</a>
+            <a class="tag-pill tag-pill--pink" href="${LINKS.instagram}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Instagram</a>
+          </div>
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
       </div>
     `;
     document.body.appendChild(sheet);
