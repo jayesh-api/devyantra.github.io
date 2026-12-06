@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DevYantra — Build together, ship together.</title>
-  <meta name="description" content="A community hosting hackathons, workshops, and build sprints that bring developers and students together.">
+  <meta name="description" content="A community bringing developers, students, and event companies together for hackathons, workshops, and build sprints.">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="./assets/brand/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,15 +39,15 @@
             <p class="lede hero-enter hero-enter--d2">
               It takes the right
               <button type="button" class="hl hl--yellow hero__chip-toggle" id="hero-machine-chip" data-cursor-label="assemble" data-cursor-accent="yellow" aria-pressed="false">machine</button>
-              to turn that noise into reality. Hackathons, workshops, and build nights for developers and students.
+              to turn that noise into reality. A community bringing developers, students, and event companies together.
             </p>
 
             <div class="hero__actions hero-enter hero-enter--d3">
               <a class="btn btn--primary btn--lg" href="./join/" data-magnetic data-cursor-label="join" data-cursor-accent="yellow">
                 Join the community
               </a>
-              <a class="btn--link" href="./events/" data-cursor-label="browse">
-                See upcoming events
+              <a class="btn--link" href="./companies/" data-cursor-label="host">
+                Host an event with us
               </a>
             </div>
 
@@ -59,7 +59,6 @@
 
           <!-- Interactive Noise -> Machine Cursor Stage -->
           <div class="yantra-stage hero-enter hero-enter--d2" id="yantra-stage" aria-label="Interactive DevYantra shapes playground">
-            <!-- Noise squiggles & dots (scatter softly away from cursor) -->
             <div class="yantra-node yantra-node--noise" data-base-rot="-8" style="left:64%;top:6%;width:92px;">
               <svg viewBox="0 0 100 40" fill="none" aria-hidden="true">
                 <path d="M6 24 Q 20 -2 34 24 T 62 24 T 90 24" stroke="#FF5A87" stroke-width="7" stroke-linecap="round"/>
@@ -77,9 +76,8 @@
             </div>
             <div class="yantra-node yantra-node--noise" data-base-rot="0" style="left:82%;top:4%;width:14px;height:14px;border-radius:50%;background:var(--yellow);"></div>
             <div class="yantra-node yantra-node--noise" data-base-rot="14" style="left:52%;top:8%;width:12px;height:12px;border-radius:28%;background:var(--pink);"></div>
-            <div class="yantra-node yantra-node--noise" data-base-rot="-12" style="left:90%;top:29%;width:12px;height:12px;border-radius:50%;background:var(--green);"></div>
+            <div class="yantra-node yantra-node--noise" data-base-rot="-12" style="left:88%;top:29%;width:12px;height:12px;border-radius:50%;background:var(--green);"></div>
 
-            <!-- Core 4 DevYantra Shapes (Draggable + Snap to 2x2 Logo Machine) -->
             <!-- 1. Pink Circle (Ping) -->
             <div class="yantra-node yantra-node--shape"
                  data-base-rot="-4"
@@ -146,7 +144,7 @@
               </svg>
             </div>
 
-            <!-- Interlocking Gears (scroll + cursor reactive) -->
+            <!-- Interlocking Gears -->
             <div class="yantra-node yantra-node--gear" data-gear-cluster style="right:-12px;bottom:14px;width:184px;height:150px;" data-cursor-label="spin">
               <div data-gear data-gear-ratio="1" style="position:absolute;left:0;bottom:0;width:96px;height:96px;">
                 <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" style="color:#FF5A87">
@@ -177,13 +175,13 @@
       </div>
     </section>
 
-    <!-- 2. Who it's for (2 audience cards ONLY per v1 Section 10.3) -->
+    <!-- 2. Who it's for (Developers, Students & Companies) -->
     <section class="section section--cream" style="padding-top:var(--space-8);">
       <div class="container">
         <div class="section-head">
           <div class="section-head__text">
-            <h2 class="t-h2">Built for people who <span class="hl hl--yellow">make</span> things.</h2>
-            <p class="lede">Whether you write production code all week or just cloned your first repository, you belong at the build table.</p>
+            <h2 class="t-h2">Three pieces of the <span class="hl hl--yellow">same</span> machine.</h2>
+            <p class="lede">Whether you write code, are starting out in college, or want to host an engineering event that builders genuinely love.</p>
           </div>
         </div>
 
@@ -195,11 +193,11 @@
               </div>
               <h3 class="t-h3" style="margin-top:var(--space-4);">For developers</h3>
               <p style="margin-top:var(--space-2);color:var(--ink);">
-                Focused weekend sprints, CLI &amp; systems workshops, and honest technical discussions without buzzwords or recruiting pitches.
+                Focused weekend build nights, deep technical conversations, and peers who care about working code over buzzwords.
               </p>
             </div>
             <div class="audience-card__foot">
-              <a class="btn--link" href="./events/">Browse sprint nights</a>
+              <a class="btn--link" href="./community/">Join the community</a>
               <span class="tag-pill tag-pill--yellow">Code &amp; ship</span>
             </div>
           </article>
@@ -213,34 +211,50 @@
               </div>
               <h3 class="t-h3" style="margin-top:var(--space-4);">For students</h3>
               <p style="margin-top:var(--space-2);color:var(--ink);">
-                No experience needed. Bring curiosity, match into a friendly team, debug side by side with mentors, and leave with something live.
+                No experience needed. Bring curiosity, find teammates before hackathons begin, and learn by shipping alongside builders.
               </p>
             </div>
             <div class="audience-card__foot">
-              <a class="btn--link" href="./events/#student-demo-circle">See student circles</a>
+              <a class="btn--link" href="./join/">Get started</a>
               <span class="tag-pill tag-pill--pink">Beginner friendly</span>
+            </div>
+          </article>
+
+          <article class="audience-card audience-card--company" data-cursor-accent="yellow">
+            <div>
+              <div class="audience-card__shape" aria-hidden="true">
+                <div style="width:54px;height:54px;background:var(--yellow);border-radius:6px 100% 6px 6px;"></div>
+              </div>
+              <h3 class="t-h3" style="margin-top:var(--space-4);">For companies</h3>
+              <p style="margin-top:var(--space-2);color:var(--ink);">
+                Want to host a hackathon, developer workshop, or product challenge? We handle end-to-end execution and authentic turnout.
+              </p>
+            </div>
+            <div class="audience-card__foot">
+              <a class="btn--link" href="./companies/">Why host with us</a>
+              <span class="tag-pill tag-pill--blue">Event partners</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. What's on now (yellow-soft band, next 3 items linking to /events/#slug) -->
+    <!-- 3. Events & Hackathons Coming Soon (yellow-soft band) -->
     <section class="section section--yellow-soft">
       <div class="container">
         <div class="section-head">
           <div class="section-head__text">
-            <h2 class="t-h2">What’s on <span class="hl hl--pill">next</span></h2>
-            <p class="lede">Every hackathon and meetup lives on one page. Open any card to see the full schedule and register inline.</p>
+            <h2 class="t-h2">Events &amp; hackathons <span class="hl hl--pill">coming soon</span></h2>
+            <p class="lede" style="color:var(--ink);">We are gearing up for our very first lineup of hackathons and developer meetups.</p>
           </div>
-          <a class="btn btn--secondary" href="./events/" data-magnetic>See all events</a>
+          <a class="btn btn--secondary" href="./events/" data-magnetic>Events page</a>
         </div>
 
-        <div class="grid-3" id="home-upcoming-grid"></div>
+        <div class="empty-state" id="home-coming-soon"></div>
       </div>
     </section>
 
-    <!-- 4. Hackathon Spotlight (INK dark section) -->
+    <!-- 4. Ink Section — First Drop & Hosting Spotlight (Zero fake open dates) -->
     <section class="section section--ink on-ink spotlight">
       <div class="spotlight__gears" data-gear-cluster aria-hidden="true">
         <div data-gear data-gear-ratio="1" style="position:absolute;right:54px;top:14px;width:136px;height:136px;">
@@ -261,38 +275,23 @@
         <div class="spotlight__grid">
           <div class="spotlight__copy">
             <div class="pill-row">
-              <span class="status-pill status-pill--live">Registration open</span>
-              <span class="label-soft" style="color:var(--yellow);">14–15 Dec 2026 · Hybrid</span>
+              <span class="status-pill status-pill--upcoming">Coming soon</span>
+              <span class="label-soft" style="color:var(--yellow);">First cohort &amp; kickoff</span>
             </div>
 
             <h2 class="t-h1">
-              Winter Yantra Hack: <span class="accent-pink">36 hours</span> of pure building.
+              The first <span class="accent-pink">DevYantra</span> hackathons are warming up.
             </h2>
 
             <p class="lede">
-              Skip the 20-slide pitch deck. Bring a working prototype, local-first utility, or hardware contraption to the Pune hub or build online with your squad.
+              We have not announced dates yet — the crew is assembling first inside WhatsApp, and companies looking to run hands-on developer events can reach out directly.
             </p>
 
-            <div class="spotlight__stats">
-              <div class="mini-stat">
-                <strong>36 hrs</strong>
-                <span>Build sprint</span>
-              </div>
-              <div class="mini-stat">
-                <strong>1–4</strong>
-                <span>Team size</span>
-              </div>
-              <div class="mini-stat">
-                <strong>₹1.2L</strong>
-                <span>Prize pool</span>
-              </div>
-            </div>
-
             <div class="hero__actions">
-              <a class="btn btn--on-ink btn--lg" href="./events/#winter-yantra-hack" data-magnetic data-cursor-label="open" data-cursor-accent="pink">
-                Open hackathon details
+              <a class="btn btn--on-ink btn--lg" href="./events/#notify-section" data-magnetic data-cursor-label="notify" data-cursor-accent="pink">
+                Get notified first
               </a>
-              <a class="btn--link" href="./join/">Need a team? Join Discord</a>
+              <a class="btn--link" href="./companies/">Hosting an event? Let’s talk</a>
             </div>
           </div>
 
@@ -301,36 +300,8 @@
       </div>
     </section>
 
-    <!-- 5. Shipped (Cream, shape-masked projects) -->
-    <section class="section section--cream">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__text">
-            <h2 class="t-h2">Shipped at <span class="accent-pink">DevYantra</span></h2>
-            <p class="lede">Real software and hardware started inside weekend build rooms and still maintained by the crew.</p>
-          </div>
-          <a class="btn btn--secondary" href="./community/#shipped" data-magnetic>See community builds</a>
-        </div>
-
-        <div class="shipped-grid" id="home-shipped-grid"></div>
-      </div>
-    </section>
-
-    <!-- 6. Voices (Blue-soft testimonial cards) -->
-    <section class="section section--cream" style="padding-top:0;">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__text">
-            <h2 class="t-h2">From the <span class="hl hl--yellow">build tables</span></h2>
-          </div>
-        </div>
-
-        <div class="voices-grid" id="home-voices-grid"></div>
-      </div>
-    </section>
-
-    <!-- 7. Final Join CTA (Join Pill with overlapping Ping & Pixel stickers) -->
-    <section class="section section--cream join-band" style="padding-top:var(--space-8);">
+    <!-- 5. Final Join CTA (Join Pill with overlapping Ping & Pixel stickers) -->
+    <section class="section section--cream join-band">
       <div class="container">
         <div class="join-band__wrap">
           <div class="join-band__copy">
@@ -338,7 +309,7 @@
               Build with <span class="hl hl--pill">people</span> who ship.
             </h2>
             <p class="lede">
-              Grab a spot in the community directory, get notified before hackathon slots fill up, and find teammates before kickoff.
+              Hop into the WhatsApp community, follow our updates on Instagram, and be there on day one when our first build sprint drops.
             </p>
             <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>

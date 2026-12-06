@@ -243,13 +243,13 @@ export const COMMUNITY_SVGS = {
     <g transform="translate(204 86)"><path d="M36 10L66 70H6Z" fill="#3FDC96" stroke="#3FDC96" stroke-width="12" stroke-linejoin="round"/><circle cx="36" cy="-26" r="24" fill="#FFC53D"/>
       <circle data-pupil="true" data-max="2.5" cx="28" cy="-30" r="3" fill="#14123A"/><circle data-pupil="true" data-max="2.5" cx="44" cy="-30" r="3" fill="#14123A"/><path d="M29 -20q7 7 14 0" fill="none" stroke="#14123A" stroke-width="3.2" stroke-linecap="round"/></g>
   </svg>`,
-  avatarStack: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" role="img" aria-label="Avatar stack with 120 more members">
+  avatarStack: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" role="img" aria-label="Community builder avatars">
     <circle cx="36" cy="40" r="26" fill="#FF5A87" stroke="#FFF9ED" stroke-width="5"/><circle data-pupil="true" data-max="2.5" cx="28" cy="35" r="3" fill="#14123A"/><circle data-pupil="true" data-max="2.5" cx="44" cy="35" r="3" fill="#14123A"/><path d="M28 46q8 7 16 0" fill="none" stroke="#14123A" stroke-width="3.2" stroke-linecap="round"/>
     <circle cx="74" cy="40" r="26" fill="#FFC53D" stroke="#FFF9ED" stroke-width="5"/><circle data-pupil="true" data-max="2.5" cx="66" cy="35" r="3" fill="#14123A"/><circle data-pupil="true" data-max="2.5" cx="82" cy="35" r="3" fill="#14123A"/><path d="M66 46q8 7 16 0" fill="none" stroke="#14123A" stroke-width="3.2" stroke-linecap="round"/>
     <circle cx="112" cy="40" r="26" fill="#4D8DFF" stroke="#FFF9ED" stroke-width="5"/><circle data-pupil="true" data-max="2.5" cx="104" cy="35" r="3" fill="#14123A"/><circle data-pupil="true" data-max="2.5" cx="120" cy="35" r="3" fill="#14123A"/><path d="M104 46q8 7 16 0" fill="none" stroke="#14123A" stroke-width="3.2" stroke-linecap="round"/>
     <circle cx="150" cy="40" r="26" fill="#3FDC96" stroke="#FFF9ED" stroke-width="5"/><circle data-pupil="true" data-max="2.5" cx="142" cy="35" r="3" fill="#14123A"/><circle data-pupil="true" data-max="2.5" cx="158" cy="35" r="3" fill="#14123A"/><path d="M142 46q8 7 16 0" fill="none" stroke="#14123A" stroke-width="3.2" stroke-linecap="round"/>
     <rect x="176" y="14" width="76" height="52" rx="26" fill="#14123A"/>
-    <text x="214" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="20" fill="#FFF9ED">+120</text>
+    <text x="214" y="47" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="18" fill="#FFF9ED">+You</text>
   </svg>`,
   chat: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="Chat bubbles with a typing indicator and an LGTM reaction">
     <rect x="10" y="10" width="170" height="70" rx="26" fill="#FF5A87"/>
@@ -303,5 +303,7 @@ export const UI_ICONS = {
   share: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
   check: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
   alert: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
-  ticket: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>`
+  ticket: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>`,
+  mail: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+  external: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
 };

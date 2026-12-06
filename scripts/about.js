@@ -1,6 +1,6 @@
-// DevYantra — About Page Interactive Story & Team
-import { MEMBERS } from './data.js';
-import { COMPUTER_SVGS, COMMUNITY_SVGS, stickerSvg } from './svg-kit.js';
+// DevYantra — About Page Interactive Story & Real Team
+import { TEAM } from './data.js';
+import { COMPUTER_SVGS, COMMUNITY_SVGS, stickerSvg, UI_ICONS } from './svg-kit.js';
 import { initShell } from './shell.js';
 
 initShell({ activePage: 'about', basePath: '..' });
@@ -17,14 +17,14 @@ const STAGE_DATA = {
     pill: 'Machine',
     pillTone: 'yellow',
     title: 'Shared focus turns friction into momentum.',
-    body: 'Put a student next to a senior systems engineer on a Saturday afternoon, add hot chai and a two-hour demo deadline, and things magically unblock.',
+    body: 'Put a student next to an experienced developer, add a focused weekend sprint and clear support, and ideas turn into working prototypes.',
     visual: COMMUNITY_SVGS.network
   },
   reality: {
     pill: 'Reality',
     pillTone: 'green',
     title: 'Small shipped things compound.',
-    body: 'Whether it is your very first merged PR or a 36-hour hackathon prototype that serves a real campus, shipping once changes how you build forever.',
+    body: 'Whether it is your first hackathon project or a live developer tool, shipping once changes how you build forever.',
     visual: COMPUTER_SVGS.rocket
   }
 };
@@ -40,7 +40,7 @@ function renderStage(key) {
       <span class="tag-pill tag-pill--${s.pillTone}">${s.pill}</span>
       <h3 class="t-h2">${s.title}</h3>
       <p class="lede" style="color:var(--ink);">${s.body}</p>
-      <a class="btn--link" href="../events/">See upcoming sessions</a>
+      <a class="btn--link" href="../events/">See events page</a>
     </div>
     <div style="display:grid;place-items:center;background:var(--white);border-radius:var(--radius-xl);padding:var(--space-6);min-height:200px;">
       <div style="width:190px;">${s.visual}</div>
@@ -60,21 +60,28 @@ renderStage('noise');
 
 const teamMount = document.getElementById('about-team-grid');
 if (teamMount) {
-  teamMount.innerHTML = MEMBERS.slice(0, 3)
-    .map(
-      (m) => `
-      <article class="member-card">
+  teamMount.innerHTML = TEAM.map(
+    (m) => `
+      <article class="member-card" data-cursor-accent="${m.ring}" style="padding:var(--space-8);">
         <div class="member-card__head">
           <div class="avatar-ring avatar-ring--${m.ring}" aria-hidden="true">${m.initials}</div>
           <div>
-            <h3 class="t-h4" style="font-weight:700;">${m.name}</h3>
-            <div class="meta-text">${m.role}</div>
+            <h3 class="t-h3">${m.name}</h3>
+            <div class="meta-text" style="font-weight:600;">${m.role}</div>
           </div>
         </div>
-        <p style="color:var(--purple);font-size:0.9375rem;">${m.bio}</p>
-        <div style="width:44px;margin-top:auto;" aria-hidden="true">${stickerSvg(m.character)}</div>
+        <p style="color:var(--purple);">${m.bio}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-top:auto;padding-top:var(--space-2);">
+          ${
+            m.linkedin
+              ? `<a class="btn btn--secondary btn--sm" href="${m.linkedin}" target="_blank" rel="noopener noreferrer" data-magnetic>
+                  LinkedIn ${UI_ICONS.external}
+                </a>`
+              : `<span class="tag-pill tag-pill--blue">${m.shapeLabel}</span>`
+          }
+          <div style="width:52px;" aria-hidden="true">${stickerSvg(m.character, { mood: 'happy' })}</div>
+        </div>
       </article>
     `
-    )
-    .join('');
+  ).join('');
 }

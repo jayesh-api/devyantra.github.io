@@ -1,4 +1,5 @@
-// DevYantra — Join Page Validation & Member Ticket Confirmation
+// DevYantra — Join Page Validation & Instant WhatsApp/Instagram Onboarding
+import { LINKS } from './data.js';
 import { COMMUNITY_SVGS, stickerSvg, UI_ICONS } from './svg-kit.js';
 import { initShell, showToast } from './shell.js';
 import { spawnSparkBurst } from './cursor.js';
@@ -13,6 +14,18 @@ if (pingMount) {
 const avatarsMount = document.getElementById('join-avatars');
 if (avatarsMount) {
   avatarsMount.innerHTML = COMMUNITY_SVGS.avatarStack;
+}
+
+const directLinks = document.getElementById('join-direct-links');
+if (directLinks) {
+  directLinks.innerHTML = `
+    <a class="btn btn--primary btn--sm" href="${LINKS.whatsapp}" target="_blank" rel="noopener noreferrer" data-magnetic>
+      WhatsApp ${UI_ICONS.external}
+    </a>
+    <a class="btn btn--secondary btn--sm" href="${LINKS.instagram}" target="_blank" rel="noopener noreferrer" data-magnetic>
+      Instagram ${UI_ICONS.external}
+    </a>
+  `;
 }
 
 const roleInput = document.getElementById('join-role');
@@ -83,19 +96,19 @@ form?.addEventListener('submit', (e) => {
           ${stickerSvg('ping', { mood: 'happy', decorative: false, label: 'Happy Ping welcoming you' })}
         </div>
         <div>
-          <span class="status-pill status-pill--live" style="margin-bottom:8px;">Member pass issued</span>
-          <h2 class="t-h2">Welcome in, ${memberName}!</h2>
-          <p class="lede" style="margin-top:4px;">Your Discord invite link is on the way to <strong>${em}</strong>.</p>
+          <span class="status-pill status-pill--live" style="margin-bottom:8px;">Welcome to DevYantra</span>
+          <h2 class="t-h2">Glad you are here, ${memberName}!</h2>
+          <p class="lede" style="margin-top:4px;">Jump straight into the WhatsApp group and follow @devyantra.co for the first event announcement.</p>
         </div>
       </div>
 
-      <div style="width:min(300px,100%);">
-        ${COMMUNITY_SVGS.ticket('06', 'Dec')}
-      </div>
-
       <div class="pill-row">
-        <a class="btn btn--primary" href="../events/#winter-yantra-hack" data-magnetic>Browse Winter Yantra Hack</a>
-        <a class="btn btn--secondary" href="../community/">Meet the community</a>
+        <a class="btn btn--primary" href="${LINKS.whatsapp}" target="_blank" rel="noopener noreferrer" data-magnetic>
+          Open WhatsApp group ${UI_ICONS.external}
+        </a>
+        <a class="btn btn--secondary" href="${LINKS.instagram}" target="_blank" rel="noopener noreferrer" data-magnetic>
+          Follow on Instagram ${UI_ICONS.external}
+        </a>
       </div>
     </div>
   `;

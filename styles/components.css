@@ -681,6 +681,10 @@ html.has-custom-cursor.cursor-visible .dy-cursor-layer {
   background: var(--green-soft);
 }
 
+.audience-card--company {
+  background: var(--yellow-soft);
+}
+
 .date-badge {
   display: inline-flex;
   flex-direction: column;

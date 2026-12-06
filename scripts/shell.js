@@ -1,5 +1,6 @@
 // DevYantra — Shared Navigation, Mobile Sheet, Ink Footer & Toast Manager
 import { gearSvg, UI_ICONS } from './svg-kit.js';
+import { LINKS } from './data.js';
 import { initCursorSystem, spawnSparkBurst } from './cursor.js';
 
 export function showToast(message) {
@@ -27,6 +28,7 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
   const navItems = [
     { id: 'events', label: 'Events & hackathons', href: `${basePath}/events/` },
     { id: 'community', label: 'Community', href: `${basePath}/community/` },
+    { id: 'companies', label: 'Companies', href: `${basePath}/companies/` },
     { id: 'about', label: 'About', href: `${basePath}/about/` }
   ];
 
@@ -162,6 +164,7 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
               <li><a class="footer-link" href="${basePath}/">Home</a></li>
               <li><a class="footer-link" href="${basePath}/events/">Events &amp; hackathons</a></li>
               <li><a class="footer-link" href="${basePath}/community/">Community</a></li>
+              <li><a class="footer-link" href="${basePath}/companies/">For companies</a></li>
               <li><a class="footer-link" href="${basePath}/about/">About</a></li>
               <li><a class="footer-link" href="${basePath}/join/">Join the community</a></li>
             </ul>
@@ -170,10 +173,10 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
           <div>
             <h2 class="footer-heading">Hang out</h2>
             <ul class="footer-links">
-              <li><a class="footer-link" href="${basePath}/community/#channels">Discord stage</a></li>
-              <li><a class="footer-link" href="${basePath}/community/#shipped">Shipped projects</a></li>
-              <li><a class="footer-link" href="${basePath}/events/#winter-yantra-hack">Winter Yantra Hack</a></li>
-              <li><a class="footer-link" href="mailto:hello@devyantra.co">hello@devyantra.co</a></li>
+              <li><a class="footer-link" href="${LINKS.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp community</a></li>
+              <li><a class="footer-link" href="${LINKS.instagram}" target="_blank" rel="noopener noreferrer">Instagram @devyantra.co</a></li>
+              <li><a class="footer-link" href="${basePath}/companies/#contact">Host an event</a></li>
+              <li><a class="footer-link" href="mailto:${LINKS.email}">${LINKS.email}</a></li>
             </ul>
           </div>
 

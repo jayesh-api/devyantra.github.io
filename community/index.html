@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Community — DevYantra</title>
-  <meta name="description" content="Meet the developers, students, and mentors building together at DevYantra and explore projects shipped at our sprints.">
+  <meta name="description" content="Join the DevYantra WhatsApp community and follow @devyantra.co on Instagram to meet fellow developers and students.">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/brand/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,12 +27,9 @@
             <span class="label-soft">Developers &amp; students together</span>
             <h1 class="t-h1">A place to <span class="hl hl--pill">build</span> side by side.</h1>
             <p class="lede">
-              Skip networking small talk. At DevYantra you meet people by debugging together, sharing honest PR feedback, and shipping small things on weekends.
+              Skip the networking small talk. DevYantra brings developers and students together in one active WhatsApp community so you can find teammates, share ideas, and hear about events first.
             </p>
-            <div class="hero__actions">
-              <a class="btn btn--primary" href="../join/" data-magnetic data-cursor-label="join">Join the community</a>
-              <a class="btn--link" href="#shipped">Jump to shipped builds</a>
-            </div>
+            <div class="hero__actions" id="community-hero-actions"></div>
           </div>
 
           <div id="community-hero-art" style="display:grid;place-items:center;"></div>
@@ -40,67 +37,29 @@
       </div>
     </section>
 
-    <!-- Activity + Channels Band -->
+    <!-- Where we hang out (WhatsApp & Instagram) -->
     <section class="section section--yellow-soft" id="channels">
       <div class="container">
-        <div class="grid-2" style="align-items:center;gap:var(--space-8);">
-          <div style="display:flex;flex-direction:column;gap:var(--space-4);">
-            <h2 class="t-h2">What builders are <span class="hl hl--yellow">shipping</span> lately</h2>
+        <div class="section-head">
+          <div class="section-head__text">
+            <h2 class="t-h2">Where the community <span class="hl hl--yellow">hangs out</span></h2>
             <p class="lede" style="color:var(--ink);">
-              Every pull request, release note, and weekend hackathon crew forms in the open.
+              All announcements, team finder threads, and build-night chats happen directly on WhatsApp and Instagram.
             </p>
-            <div class="activity-feed" id="community-activity-feed"></div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:var(--space-6);">
-            <div class="channel-card" style="background:var(--white);">
-              <div style="width:220px;" id="community-chat-art"></div>
-              <h3 class="t-h3">Discord build tables</h3>
-              <p style="color:var(--purple);">Voice rooms for weekend co-working, #help-me-debug for fast rescues, and #ship-log for Friday demos.</p>
-              <div>
-                <a class="btn btn--secondary btn--sm" href="../join/" data-magnetic>Get your invite</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Shipped Projects Showcase -->
-    <section class="section section--cream" id="shipped">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__text">
-            <h2 class="t-h2">Projects <span class="accent-pink">shipped</span></h2>
-            <p class="lede">Started at a Build Saturday or hackathon weekend and kept alive by the community.</p>
           </div>
         </div>
 
-        <div class="shipped-grid" id="community-shipped-grid"></div>
-      </div>
-    </section>
-
-    <!-- Members & Mentors -->
-    <section class="section section--cream" style="padding-top:0;">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__text">
-            <h2 class="t-h2">People around the <span class="hl hl--yellow">table</span></h2>
-            <p class="lede">Organizers, mentors, and student leads who show up early to set up the power strips and stay until the last demo.</p>
-          </div>
-        </div>
-
-        <div class="members-grid" id="community-members-grid"></div>
+        <div class="grid-2" id="community-channels-grid"></div>
       </div>
     </section>
 
     <!-- Final Join Pill -->
-    <section class="section section--cream" style="padding-top:0;">
+    <section class="section section--cream">
       <div class="container">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6);background:var(--blue-soft);padding:var(--space-8);border-radius:var(--radius-xl);">
           <div style="display:flex;flex-direction:column;gap:var(--space-3);max-width:52ch;">
             <h2 class="t-h2">Pull up a chair.</h2>
-            <p style="color:var(--ink);">No gatekeeping, no application essays. Just pick a handle and start building.</p>
+            <p style="color:var(--ink);">No gatekeeping, no application essays. Say hello on WhatsApp or register your profile so we know what you want to build.</p>
           </div>
           <div id="community-join-pill"></div>
         </div>
