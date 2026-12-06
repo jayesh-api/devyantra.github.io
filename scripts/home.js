@@ -11,6 +11,41 @@ const heroStage = document.getElementById('yantra-stage');
 const machineChip = document.getElementById('hero-machine-chip');
 initHeroYantraStage(heroStage, machineChip ? [machineChip] : []);
 
+// 1b. Wire Mobile Horizontal Audience Slider + Pager Dots
+const audienceSlider = document.getElementById('audience-slider');
+const audienceDots = Array.from(document.querySelectorAll('#audience-pager .audience-pager__dot'));
+if (audienceSlider && audienceDots.length) {
+  const cards = Array.from(audienceSlider.querySelectorAll('.audience-card'));
+
+  const syncDots = () => {
+    const center = audienceSlider.scrollLeft + audienceSlider.clientWidth / 2;
+    let closestIdx = 0;
+    let minDiff = Infinity;
+    cards.forEach((card, idx) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const diff = Math.abs(cardCenter - center);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIdx = idx;
+      }
+    });
+    audienceDots.forEach((dot, idx) => {
+      dot.setAttribute('aria-current', String(idx === closestIdx));
+    });
+  };
+
+  audienceSlider.addEventListener('scroll', syncDots, { passive: true });
+
+  audienceDots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      const target = cards[idx];
+      if (!target) return;
+      const targetLeft = target.offsetLeft - (audienceSlider.clientWidth - target.offsetWidth) / 2;
+      audienceSlider.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    });
+  });
+}
+
 // 2. Populate Coming Soon Event Banner
 const comingSoonMount = document.getElementById('home-coming-soon');
 if (comingSoonMount) {

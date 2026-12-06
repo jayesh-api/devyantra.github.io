@@ -236,13 +236,69 @@
 }
 
 .audience-grid {
-  display: grid;
-  gap: var(--space-6);
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--page-margin));
+  padding: 6px var(--page-margin) 12px;
+}
+
+.audience-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.audience-grid .audience-card {
+  flex: 0 0 84%;
+  scroll-snap-align: center;
+}
+
+.audience-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: var(--space-4);
+}
+
+.audience-pager__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mist);
+  cursor: pointer;
+  transition: width 0.2s var(--ease-pop), background-color 0.2s, border-radius 0.2s;
+}
+
+.audience-pager__dot[aria-current="true"] {
+  width: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
 }
 
 @media (min-width: 768px) {
   .audience-grid {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    overflow-x: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  .audience-grid .audience-card {
+    flex: initial;
+    scroll-snap-align: initial;
+  }
+
+  .audience-pager {
+    display: none;
   }
 }
 

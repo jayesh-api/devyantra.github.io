@@ -185,7 +185,7 @@
           </div>
         </div>
 
-        <div class="audience-grid">
+        <div class="audience-grid" id="audience-slider" role="region" aria-label="Who DevYantra is for">
           <article class="audience-card audience-card--dev" data-cursor-accent="blue">
             <div>
               <div class="audience-card__shape" aria-hidden="true">
@@ -235,6 +235,12 @@
               <span class="tag-pill tag-pill--blue">Event partners</span>
             </div>
           </article>
+        </div>
+
+        <div class="audience-pager" id="audience-pager" aria-label="Slide controls">
+          <button type="button" class="audience-pager__dot" data-slide="0" aria-current="true" aria-label="Show For developers"></button>
+          <button type="button" class="audience-pager__dot" data-slide="1" aria-current="false" aria-label="Show For students"></button>
+          <button type="button" class="audience-pager__dot" data-slide="2" aria-current="false" aria-label="Show For companies"></button>
         </div>
       </div>
     </section>
