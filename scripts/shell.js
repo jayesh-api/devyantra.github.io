@@ -148,14 +148,14 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
     footerMount.innerHTML = `
       <div class="container">
         <div class="footer-grid">
-          <div>
+          <div class="footer-brand">
             <a href="${basePath}/" style="display:inline-block" aria-label="DevYantra home">
               <img class="footer-lockup" src="${basePath}/assets/brand/devyantra-lockup-reversed.png" alt="DevYantra — Build together, ship together." width="260" height="86">
             </a>
             <p class="meta-text" style="color:var(--blue-soft);max-width:34ch;">
               A community hosting hackathons, workshops, and build sprints for developers and students.
             </p>
-            <div class="dots" style="margin-top:24px;" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="dots" style="margin-top:16px;" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>
 
           <div>
@@ -180,7 +180,7 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
             </ul>
           </div>
 
-          <div>
+          <div class="footer-dispatch">
             <h2 class="footer-heading">Event dispatches</h2>
             <form class="footer-newsletter" novalidate>
               <label class="meta-text" for="footer-email" style="color:var(--blue-soft);">
