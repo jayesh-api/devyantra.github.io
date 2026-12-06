@@ -134,10 +134,36 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
 
   const toggleBtn = document.querySelector('.nav-toggle');
   const closeBtn = sheet.querySelector('.detail-panel__close');
+  let savedScrollY = 0;
+
+  const lockBodyScroll = () => {
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.style.overflow = 'hidden';
+    document.documentElement.style.overscrollBehavior = 'none';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+  };
+
+  const unlockBodyScroll = () => {
+    document.documentElement.style.overflow = '';
+    document.documentElement.style.overscrollBehavior = '';
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.overflow = '';
+    window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+  };
 
   const closeSheet = () => {
     sheet.dataset.open = 'false';
     toggleBtn?.setAttribute('aria-expanded', 'false');
+    unlockBodyScroll();
     setTimeout(() => {
       sheet.hidden = true;
       toggleBtn?.focus();
@@ -145,11 +171,18 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
   };
 
   toggleBtn?.addEventListener('click', () => {
+    lockBodyScroll();
     sheet.hidden = false;
     toggleBtn.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(() => {
       sheet.dataset.open = 'true';
-      closeBtn?.focus();
+      closeBtn?.focus({ preventScroll: true });
+    });
+  });
+
+  sheet.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      unlockBodyScroll();
     });
   });
 
