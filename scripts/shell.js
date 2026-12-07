@@ -1,7 +1,7 @@
 // DevYantra — Shared Navigation, Mobile Sheet, Ink Footer & Toast Manager
 import { gearSvg, UI_ICONS } from './svg-kit.js';
 import { LINKS } from './data.js';
-import { initCursorSystem, spawnSparkBurst } from './cursor.js';
+import { initCursorSystem } from './cursor.js';
 
 export function showToast(message) {
   let stack = document.querySelector('.toast-stack');
@@ -25,6 +25,14 @@ export function showToast(message) {
 }
 
 export function initShell({ activePage = 'home', basePath = '.' } = {}) {
+  // Compact footer overrides (loaded after the page stylesheets so they win)
+  if (!document.querySelector('link[href*="footer-compact.css"]')) {
+    const footerCss = document.createElement('link');
+    footerCss.rel = 'stylesheet';
+    footerCss.href = `${basePath}/styles/footer-compact.css`;
+    document.head.appendChild(footerCss);
+  }
+
   const navItems = [
     { id: 'events', label: 'Events & hackathons', href: `${basePath}/events/` },
     { id: 'community', label: 'Community', href: `${basePath}/community/` },
@@ -205,7 +213,7 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
             <p class="meta-text" style="color:var(--blue-soft);max-width:34ch;">
               A community hosting hackathons, workshops, and build sprints for developers and students.
             </p>
-            <div class="dots" style="margin-top:16px;" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="dots" style="margin-top:12px;" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>
 
           <div>
@@ -228,20 +236,6 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
               <li><a class="footer-link" href="mailto:${LINKS.email}">${LINKS.email}</a></li>
             </ul>
           </div>
-
-          <div class="footer-dispatch">
-            <h2 class="footer-heading">Event dispatches</h2>
-            <form class="footer-newsletter" novalidate>
-              <label class="meta-text" for="footer-email" style="color:var(--blue-soft);">
-                Only real event dates and hackathon calls. Zero spam.
-              </label>
-              <div class="footer-newsletter__row">
-                <input id="footer-email" class="footer-newsletter__input" type="email" placeholder="you@domain.com" autocomplete="email">
-                <button class="btn btn--on-ink btn--sm" type="submit" data-magnetic>Notify me</button>
-              </div>
-              <p class="field__error" id="footer-email-error" style="color:var(--pink);display:none;"></p>
-            </form>
-          </div>
         </div>
 
         <div class="footer-bottom">
@@ -262,37 +256,6 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
         </div>
       </div>
     `;
-
-    const form = footerMount.querySelector('.footer-newsletter');
-    const input = footerMount.querySelector('#footer-email');
-    const errEl = footerMount.querySelector('#footer-email-error');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = input.value.trim();
-      if (!val) {
-        errEl.textContent = 'Enter an email address so we know where to send event dates.';
-        errEl.style.display = 'block';
-        input.focus();
-        return;
-      }
-      if (!val.includes('@')) {
-        errEl.textContent = 'That email address is missing an @. Check it and try again.';
-        errEl.style.display = 'block';
-        input.focus();
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-        errEl.textContent = 'Check the domain after the @ — looks like it is missing a dot.';
-        errEl.style.display = 'block';
-        input.focus();
-        return;
-      }
-      errEl.style.display = 'none';
-      input.value = '';
-      const rect = form.getBoundingClientRect();
-      spawnSparkBurst(rect.left + rect.width / 2, rect.top + 20, 5);
-      showToast('Subscribed');
-    });
   }
 
   initCursorSystem();
