@@ -216,7 +216,6 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
               <li><a class="footer-link" href="${basePath}/community/">Community</a></li>
               <li><a class="footer-link" href="${basePath}/companies/">For companies</a></li>
               <li><a class="footer-link" href="${basePath}/about/">About</a></li>
-              <li><a class="footer-link" href="${basePath}/join/">Join the community</a></li>
             </ul>
           </div>
 
