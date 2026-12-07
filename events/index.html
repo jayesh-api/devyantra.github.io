@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events &amp; hackathons — DevYantra</title>
+  <meta name="description" content="Upcoming DevYantra hackathons and developer events — coming soon. Get notified when the first dates drop.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/brand/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- Page Header -->
+    <section class="page-hero section--cream">
+      <div class="container">
+        <div class="page-hero__grid">
+          <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start;">
+            <span class="status-pill status-pill--upcoming">Coming soon</span>
+            <h1 class="t-h1">Events &amp; <span class="hl hl--yellow">hackathons</span></h1>
+            <p class="lede">
+              Our very first hackathons, workshops, and build sprints are in the works. Get notified when dates open or reach out if your company wants to host one with us.
+            </p>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-4);" aria-hidden="true">
+            <div class="sticker" style="--tilt:-8deg;--size:104px;" id="events-hero-sticker"></div>
+            <svg width="110" height="50" viewBox="0 0 110 50" fill="none">
+              <path d="M6 28 Q 22 2 38 28 T 70 28 T 102 28" stroke="#FF5A87" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coming Soon State for Both Hackathons & Events -->
+    <section class="events-zone section--cream" id="upcoming-zone" style="padding-top:var(--space-4);">
+      <div class="container">
+        <div class="grid-2" id="coming-soon-grid"></div>
+      </div>
+    </section>
+
+    <!-- Hosting Callout for Companies -->
+    <section class="events-zone section--yellow-soft">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6);">
+          <div style="display:flex;flex-direction:column;gap:var(--space-2);max-width:54ch;">
+            <span class="label-soft">For event companies &amp; teams</span>
+            <h2 class="t-h2">Want to host the first DevYantra hackathon?</h2>
+            <p style="color:var(--ink);">
+              We partner with companies to design and run developer events, campus workshops, and technical hackathons from end to end.
+            </p>
+          </div>
+          <a class="btn btn--primary" href="../companies/" data-magnetic>Why host with DevYantra</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notify Me Band (Google Form) -->
+    <section class="section section--cream" id="notify-section">
+      <div class="container">
+        <div class="notify-band">
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+            <h2 class="t-h2">Get notified <span class="accent-pink">first</span>.</h2>
+            <p class="lede" style="color:var(--ink);">
+              Drop your email and we will ping you when our first hackathon opens or a weekend workshop lands on the calendar.
+            </p>
+          </div>
+          <div style="width:100%;">
+            <iframe
+              src="https://docs.google.com/forms/d/e/1FAIpQLSeB56O6Eg6PXjdw82AALOjYH3ZO3eju-mbSKbSO8vpKwwOKPg/viewform?embedded=true"
+              title="Get notified first — DevYantra event alerts"
+              style="width:100%;max-width:640px;height:420px;border:0;border-radius:var(--radius-lg);background:#fff;"
+              loading="lazy"
+              frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="../scripts/events.js"></script>
+</body>
+</html>
