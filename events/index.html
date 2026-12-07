@@ -64,7 +64,7 @@
       </div>
     </section>
 
-    <!-- Notify Me Band (Google Form) -->
+    <!-- Notify Me Band (themed form, saved to Google Form) -->
     <section class="section section--cream" id="notify-section">
       <div class="container">
         <div class="notify-band">
@@ -74,14 +74,14 @@
               Drop your email and we will ping you when our first hackathon opens or a weekend workshop lands on the calendar.
             </p>
           </div>
-          <div style="width:100%;">
-            <iframe
-              src="https://docs.google.com/forms/d/e/1FAIpQLSeB56O6Eg6PXjdw82AALOjYH3ZO3eju-mbSKbSO8vpKwwOKPg/viewform?embedded=true"
-              title="Get notified first — DevYantra event alerts"
-              style="width:100%;max-width:640px;height:420px;border:0;border-radius:var(--radius-lg);background:#fff;"
-              loading="lazy"
-              frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-          </div>
+          <form id="events-notify-form" class="form-grid" novalidate>
+            <div class="field" id="notify-email-field">
+              <label class="field__label" for="notify-email">Email address</label>
+              <input class="input" id="notify-email" type="email" placeholder="you@domain.com" autocomplete="email">
+              <div class="field__error" id="notify-email-err"></div>
+            </div>
+            <button class="btn btn--primary" type="submit" data-magnetic>Notify me</button>
+          </form>
         </div>
       </div>
     </section>
