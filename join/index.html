@@ -23,66 +23,40 @@
       <div class="container">
         <div class="join-layout">
           <div>
-            <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start;margin-bottom:var(--space-8);">
+            <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start;margin-bottom:var(--space-6);">
               <span class="status-pill status-pill--live"><span class="live-dot" aria-hidden="true"></span>Open to all builders</span>
               <h1 class="t-h1">Join <span class="hl hl--yellow">DevYantra</span></h1>
               <p class="lede">
-                Tell us a tiny bit about what you enjoy building. You will get immediate access to our WhatsApp community and hear first when hackathons drop.
+                No forms, no waiting. Pick your favourite way to connect and you are in. WhatsApp is where our builders hang out, and Instagram is where event news drops first.
               </p>
             </div>
 
-            <div class="join-form-card" id="join-form-container">
-              <form class="form-grid" id="join-community-form" novalidate>
-                <div class="field" id="join-name-field">
-                  <label class="field__label" for="join-name">Full name</label>
-                  <input class="input" id="join-name" name="name" type="text" placeholder="Your name" autocomplete="name">
-                  <div class="field__error"></div>
-                </div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+              <article class="card" style="background:var(--green-soft);padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-3);align-items:flex-start;">
+                <span class="tag-pill tag-pill--green">Fastest way in</span>
+                <h2 class="t-h3">Connect on WhatsApp</h2>
+                <p style="color:var(--ink);max-width:48ch;">
+                  Join the DevYantra builder group to meet fellow developers and students, find hackathon teammates, ask questions, and hear first when events open.
+                </p>
+                <a class="btn btn--primary btn--lg" data-link="whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor-label="join" data-cursor-accent="green">
+                  Join the WhatsApp group
+                </a>
+              </article>
 
-                <div class="field" id="join-email-field">
-                  <label class="field__label" for="join-email">Email address</label>
-                  <input class="input" id="join-email" name="email" type="email" placeholder="you@domain.com" autocomplete="email">
-                  <span class="field__helper">We only send event invites and updates — never spam.</span>
-                  <div class="field__error"></div>
-                </div>
+              <article class="card" style="background:var(--pink-soft);padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-3);align-items:flex-start;">
+                <span class="tag-pill tag-pill--pink">Stay in the loop</span>
+                <h2 class="t-h3">Follow us on Instagram</h2>
+                <p style="color:var(--ink);max-width:48ch;">
+                  Event announcements, speaker reveals, build sprint drops and behind-the-scenes from the crew, all at @devyantra.co.
+                </p>
+                <a class="btn btn--secondary btn--lg" data-link="instagram" href="#" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor-label="follow" data-cursor-accent="pink">
+                  Follow @devyantra.co
+                </a>
+              </article>
 
-                <div class="field">
-                  <span class="field__label">I am a</span>
-                  <div class="role-pills" role="radiogroup" aria-label="Role">
-                    <button type="button" class="filter-pill" data-role="student" aria-pressed="true">Student</button>
-                    <button type="button" class="filter-pill" data-role="developer" aria-pressed="false">Developer</button>
-                    <button type="button" class="filter-pill" data-role="other" aria-pressed="false">Designer / Tinkerer</button>
-                  </div>
-                  <input type="hidden" name="role" id="join-role" value="student">
-                </div>
-
-                <div class="field" id="join-org-field">
-                  <label class="field__label" for="join-org">College, city, or workplace</label>
-                  <input class="input" id="join-org" name="org" type="text" placeholder="Your college, city, or Indie">
-                  <div class="field__error"></div>
-                </div>
-
-                <div class="field">
-                  <label class="field__label" for="join-focus">What do you want to build or learn next? (optional)</label>
-                  <textarea class="textarea" id="join-focus" name="focus" placeholder="Web apps, AI tools, hardware tinkering, or finding a hackathon crew..."></textarea>
-                </div>
-
-                <div class="field" id="join-agree-field">
-                  <label class="checkbox-row">
-                    <input class="checkbox-input" type="checkbox" id="join-agree" name="agree">
-                    <span style="font-size:0.9375rem;">
-                      I agree to keep build spaces welcoming, helpful, and respectful (our builder code of conduct).
-                    </span>
-                  </label>
-                  <div class="field__error"></div>
-                </div>
-
-                <div>
-                  <button class="btn btn--primary btn--lg" type="submit" data-magnetic data-cursor-label="join">
-                    Join the community
-                  </button>
-                </div>
-              </form>
+              <p class="meta-text" style="margin-top:var(--space-2);">
+                Prefer email? Write to us at <a href="mailto:hello@devyantra.co" style="font-weight:600;color:var(--ink);">hello@devyantra.co</a>.
+              </p>
             </div>
           </div>
 
@@ -92,15 +66,15 @@
                 <div class="sticker" style="--tilt:-8deg;--size:76px;" id="join-ping-sticker"></div>
                 <div>
                   <h2 class="t-h3">What happens next</h2>
-                  <div class="meta-text">Takes less than two minutes</div>
+                  <div class="meta-text">Takes less than a minute</div>
                 </div>
               </div>
 
               <ol class="timeline" style="margin-top:var(--space-4);">
                 <li class="timeline__item">
                   <span class="timeline__node" aria-hidden="true"></span>
-                  <div style="font-weight:700;">Instant WhatsApp invite</div>
-                  <div class="meta-text">Jump straight into the DevYantra builder group after submitting.</div>
+                  <div style="font-weight:700;">Tap the WhatsApp button</div>
+                  <div class="meta-text">Jump straight into the DevYantra builder group and say hello.</div>
                 </li>
                 <li class="timeline__item">
                   <span class="timeline__node" aria-hidden="true"></span>
@@ -117,8 +91,10 @@
 
             <div class="card" style="background:var(--blue-soft);padding:var(--space-6);">
               <div style="width:220px;margin-bottom:var(--space-3);" id="join-avatars"></div>
-              <p style="font-weight:600;color:var(--ink);">Prefer to jump right into chat?</p>
-              <div class="pill-row" style="margin-top:var(--space-3);" id="join-direct-links"></div>
+              <p style="font-weight:600;color:var(--ink);">Want first access to event dates?</p>
+              <div class="pill-row" style="margin-top:var(--space-3);">
+                <a class="btn btn--secondary btn--sm" href="../events/#notify-section" data-magnetic>Get notified first</a>
+              </div>
             </div>
           </aside>
         </div>
