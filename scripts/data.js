@@ -1,7 +1,7 @@
 // DevYantra — Authentic Community, Team & Contact Data
 
 export const LINKS = {
-  whatsapp: 'https://chat.whatsapp.com/C6pTspMV19ALKPI3yyMyc2?s=cl&p=i&mlu=4&ilr=4&iam=2',
+  whatsapp: 'https://chat.whatsapp.com/EwNy5se7O1zAIIlXBib98a?s=cl&p=i&mlu=4&ilr=4&iam=2',
   instagram: 'https://www.instagram.com/devyantra.co?knvt=NHZzdDN3end6M2Zj&utm_source=qr',
   email: 'hello@devyantra.co'
 };
