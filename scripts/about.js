@@ -43,7 +43,7 @@ function renderStage(key) {
       <a class="btn--link" href="../events/">See events page</a>
     </div>
     <div style="display:grid;place-items:center;background:var(--white);border-radius:var(--radius-xl);padding:var(--space-6);min-height:200px;">
-      <div style="width:190px;">${s.visual}</div>
+      <div style="width:190px;" data-reveal>${s.visual}</div>
     </div>
   `;
 }

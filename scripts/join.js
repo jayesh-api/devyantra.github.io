@@ -13,6 +13,7 @@ if (pingMount) {
 const avatarsMount = document.getElementById('join-avatars');
 if (avatarsMount) {
   avatarsMount.innerHTML = COMMUNITY_SVGS.avatarStack;
+  avatarsMount.setAttribute('data-reveal', '');
 }
 
 // Point the connect buttons at the real community links

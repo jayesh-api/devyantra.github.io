@@ -149,45 +149,53 @@ export function initCursorSystem() {
     }
   };
 
-  // Eye tracking across all visible character SVGs
-  const updateCharacterEyes = () => {
-    if (reduced || !hasMoved) return;
+  // Eye tracking across all visible character SVGs. Measures everything first and returns
+  // the writes, so the browser lays the page out once per frame instead of once per eye.
+  const measureCharacterEyes = () => {
+    const writes = [];
+    if (reduced || !hasMoved) return writes;
+    const vh = window.innerHeight;
     const pupils = document.querySelectorAll('[data-pupil]');
     for (let i = 0; i < pupils.length; i++) {
       const pupil = pupils[i];
       const rect = pupil.getBoundingClientRect();
-      if (rect.width === 0 || rect.bottom < -40 || rect.top > window.innerHeight + 40) continue;
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = pointerX - cx;
-      const dy = pointerY - cy;
+      if (rect.width === 0 || rect.bottom < -40 || rect.top > vh + 40) continue;
+      const dx = pointerX - (rect.left + rect.width / 2);
+      const dy = pointerY - (rect.top + rect.height / 2);
       const dist = Math.hypot(dx, dy) || 1;
       const maxShift = parseFloat(pupil.getAttribute('data-max') || '3.5');
       const factor = Math.min(1, dist / 180) * maxShift;
-      const ox = (dx / dist) * factor;
-      const oy = (dy / dist) * factor;
-      pupil.style.transform = `translate(${ox.toFixed(2)}px, ${oy.toFixed(2)}px)`;
+      writes.push([pupil, `translate(${((dx / dist) * factor).toFixed(2)}px, ${((dy / dist) * factor).toFixed(2)}px)`]);
     }
 
     const faceGroups = document.querySelectorAll('[data-face-gaze]');
     for (let i = 0; i < faceGroups.length; i++) {
       const grp = faceGroups[i];
       const rect = grp.getBoundingClientRect();
-      if (rect.width === 0 || rect.bottom < -40 || rect.top > window.innerHeight + 40) continue;
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = pointerX - cx;
-      const dy = pointerY - cy;
+      if (rect.width === 0 || rect.bottom < -40 || rect.top > vh + 40) continue;
+      const dx = pointerX - (rect.left + rect.width / 2);
+      const dy = pointerY - (rect.top + rect.height / 2);
       const dist = Math.hypot(dx, dy) || 1;
       const factor = Math.min(1, dist / 220) * 3.5;
-      grp.style.transform = `translate(${((dx / dist) * factor).toFixed(2)}px, ${((dy / dist) * factor).toFixed(2)}px)`;
+      writes.push([grp, `translate(${((dx / dist) * factor).toFixed(2)}px, ${((dy / dist) * factor).toFixed(2)}px)`]);
     }
+    return writes;
   };
 
   // Interlocking gear rotation coupled to scroll + cursor proximity
   let gearCursorImpulse = 0;
   let lastPointerX = pointerX;
   let lastPointerY = pointerY;
+
+  // Frame scheduling: work is flagged as dirty and done once on the next frame
+  let rafId = 0;
+  let lastMove = 0;
+  let eyesDirty = false;
+  let gearsDirty = false;
+  let metaDirty = false;
+  const wake = () => {
+    if (!reduced && !rafId) rafId = requestAnimationFrame(tick);
+  };
 
   const updateGears = () => {
     if (reduced) return;
@@ -226,11 +234,14 @@ export function initCursorSystem() {
       // Add subtle gear turn when cursor hovers near a gear container
       if (e.target.closest?.('[data-gear-cluster]')) {
         gearCursorImpulse += (vx + vy) * 0.35;
-        updateGears();
+        gearsDirty = true;
       }
 
       updateCursorMeta(e.target);
       updateMagnetic(e);
+      lastMove = performance.now();
+      eyesDirty = true;
+      wake();
     },
     { passive: true }
   );
@@ -262,36 +273,64 @@ export function initCursorSystem() {
     if (hasMoved) document.documentElement.classList.add('cursor-visible');
   });
 
-  window.addEventListener('scroll', updateGears, { passive: true });
+  // Scrolling moves the page under a still cursor: turn the gears, re-aim the eyes and
+  // re-read what the cursor is over (all on the next frame, never per scroll event)
+  window.addEventListener(
+    'scroll',
+    () => {
+      gearsDirty = true;
+      eyesDirty = true;
+      metaDirty = true;
+      wake();
+    },
+    { passive: true }
+  );
 
-  // Single shared RAF loop for ring follow + eyes
-  let rafId = 0;
-  const tick = () => {
-    if (!document.hidden) {
-      if (ring && hasMoved) {
-        const dx = pointerX - ringX;
-        const dy = pointerY - ringY;
-        ringX += dx * 0.2;
-        ringY += dy * 0.2;
-        const speed = Math.hypot(dx, dy);
-        ringRot = (ringRot + Math.min(speed * 0.12, 3)) % 360;
-        const w = ring.offsetWidth || 34;
-        const h = ring.offsetHeight || 34;
-        const sq = layer.dataset.mode === 'hover' || layer.dataset.mode === 'drag';
-        ring.style.transform = `translate3d(${(ringX - w / 2).toFixed(1)}px, ${(ringY - h / 2).toFixed(1)}px, 0) rotate(${sq ? ringRot.toFixed(1) : 0}deg)`;
+  // One shared loop for the ring, eyes and gears. It sleeps whenever nothing is moving,
+  // so an idle page costs no work at all.
+  const tick = (now) => {
+    rafId = 0;
+    let again = false;
 
-        if (labelEl) {
-          labelEl.style.transform = `translate3d(${(ringX + 18).toFixed(1)}px, ${(ringY - 32).toFixed(1)}px, 0)`;
-        }
-      }
-      updateCharacterEyes();
+    // Reads first
+    const under = metaDirty && layer && hasMoved ? document.elementFromPoint(pointerX, pointerY) : null;
+    metaDirty = false;
+    const ringW = ring && hasMoved ? ring.offsetWidth || 34 : 0;
+    const ringH = ring && hasMoved ? ring.offsetHeight || 34 : 0;
+    const eyeWrites = eyesDirty ? measureCharacterEyes() : null;
+    eyesDirty = false;
+
+    // Then writes
+    if (under) updateCursorMeta(under);
+    if (gearsDirty) {
+      gearsDirty = false;
+      updateGears();
     }
-    rafId = requestAnimationFrame(tick);
+    if (ring && hasMoved) {
+      const dx = pointerX - ringX;
+      const dy = pointerY - ringY;
+      ringX += dx * 0.2;
+      ringY += dy * 0.2;
+      const speed = Math.hypot(dx, dy);
+      ringRot = (ringRot + Math.min(speed * 0.12, 3)) % 360;
+      const sq = layer.dataset.mode === 'hover' || layer.dataset.mode === 'drag';
+      ring.style.transform = `translate3d(${(ringX - ringW / 2).toFixed(1)}px, ${(ringY - ringH / 2).toFixed(1)}px, 0) rotate(${sq ? ringRot.toFixed(1) : 0}deg)`;
+      if (labelEl) {
+        labelEl.style.transform = `translate3d(${(ringX + 18).toFixed(1)}px, ${(ringY - 32).toFixed(1)}px, 0)`;
+      }
+      // Keep going until the ring catches up, plus a moment for its size transition
+      if (speed > 0.15 || now - lastMove < 350) again = true;
+    }
+    if (eyeWrites) {
+      for (let i = 0; i < eyeWrites.length; i++) eyeWrites[i][0].style.transform = eyeWrites[i][1];
+    }
+
+    if (again) wake();
   };
 
   if (!reduced) {
-    updateGears();
-    rafId = requestAnimationFrame(tick);
+    gearsDirty = true;
+    wake();
   }
 
   return () => cancelAnimationFrame(rafId);
@@ -331,6 +370,40 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
       dragY: 0
     });
   });
+
+  // The spring loop only runs while something is moving and the stage is on screen
+  let stageRaf = 0;
+  let stageVisible = true;
+  const wakeStage = () => {
+    if (!reduced && !stageRaf && stageVisible && !document.hidden) stageRaf = requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      stageVisible = entry.isIntersecting;
+      if (stageVisible) wakeStage();
+    }).observe(stageEl);
+  }
+  document.addEventListener('visibilitychange', wakeStage);
+
+  // The one hero moment (Section 12): noise squiggles resolve first, then the four
+  // shapes fly into place, then the gears. Each node is held off-stage until its turn.
+  stageEl.classList.add('is-live');
+  if (!reduced) {
+    nodes.forEach((node, i) => {
+      const s = state.get(node);
+      const isNoise = node.classList.contains('yantra-node--noise');
+      const angle = Math.random() * Math.PI * 2;
+      const dist = isNoise ? 50 + Math.random() * 70 : 120 + Math.random() * 90;
+      s.x = Math.cos(angle) * dist;
+      s.y = Math.sin(angle) * dist * 0.7 + (isNoise ? 0 : 50);
+      s.rot += (i % 2 ? 1 : -1) * (isNoise ? 70 : 40);
+      s.entering = true;
+      setTimeout(() => {
+        s.entering = false;
+        wakeStage();
+      }, 120 + i * 45);
+    });
+  }
 
   const setAssembled = (nextState, fromClick = false) => {
     assembled = nextState;
@@ -376,6 +449,7 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
       const rect = stageEl.getBoundingClientRect();
       spawnSparkBurst(rect.left + rect.width * 0.55, rect.top + rect.height * 0.48, 6);
     }
+    wakeStage();
   };
 
   toggleBtns.forEach((btn) => {
@@ -405,6 +479,7 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
       dragBaseY = s.dragY;
       node.setPointerCapture?.(e.pointerId);
       node.style.zIndex = '10';
+      wakeStage();
     });
   });
 
@@ -424,9 +499,8 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
     });
   });
 
+  let wasInside = false;
   window.addEventListener('pointermove', (e) => {
-    const rect = stageEl.getBoundingClientRect();
-
     if (draggingNode) {
       const s = state.get(draggingNode);
       const dx = e.clientX - dragStartX;
@@ -436,16 +510,25 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
       const limitY = Math.max(85, stageEl.clientHeight * 0.32);
       s.dragX = Math.max(-limitX, Math.min(limitX, dragBaseX + dx));
       s.dragY = Math.max(-limitY, Math.min(limitY, dragBaseY + dy));
+      wakeStage();
       return;
     }
 
-    if (reduced) return;
+    // Nothing to do when the stage is scrolled away
+    if (reduced || !stageVisible) return;
+
+    const rect = stageEl.getBoundingClientRect();
 
     const inside =
       e.clientX >= rect.left - 30 &&
       e.clientX <= rect.right + 30 &&
       e.clientY >= rect.top - 30 &&
       e.clientY <= rect.bottom + 30;
+
+    // Far from the stage and already resting: skip the per-shape work entirely
+    if (!inside && !wasInside) return;
+    wasInside = inside;
+    wakeStage();
 
     // Velocity spark inside hero stage
     if (inside && Date.now() - lastSparkTime > 120) {
@@ -515,38 +598,55 @@ export function initHeroYantraStage(stageEl, toggleBtns = []) {
       s.targetRot = parseFloat(node.dataset.baseRot || '0') + (Math.random() > 0.5 ? 18 : -18);
       setTimeout(() => {
         if (!assembled) s.targetRot = parseFloat(node.dataset.baseRot || '0');
+        wakeStage();
       }, 240);
     }
     draggingNode = null;
+    wakeStage();
   });
 
-  // Gentle spring simulation loop
-  const step = () => {
-    if (!document.hidden) {
-      nodes.forEach((node) => {
-        const s = state.get(node);
+  // Gentle spring simulation. Stops itself once every shape has settled.
+  function step() {
+    stageRaf = 0;
+    if (document.hidden || !stageVisible) return;
+    let moving = Boolean(draggingNode);
+    nodes.forEach((node) => {
+      const s = state.get(node);
+      if (s.entering) {
+        moving = true;
+      } else {
         const goalX = s.targetX + s.dragX;
         const goalY = s.targetY + s.dragY;
         const ease = draggingNode === node ? 0.35 : 0.14;
-        s.x += (goalX - s.x) * ease;
-        s.y += (goalY - s.y) * ease;
-        s.rot += (s.targetRot - s.rot) * 0.14;
-
-        if (node.classList.contains('yantra-node--noise') && assembled) {
-          node.style.opacity = '0.22';
+        const dx = goalX - s.x;
+        const dy = goalY - s.y;
+        const dr = s.targetRot - s.rot;
+        if (Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08 || Math.abs(dr) > 0.08) {
+          moving = true;
+          s.x += dx * ease;
+          s.y += dy * ease;
+          s.rot += dr * 0.14;
         } else {
-          node.style.opacity = '';
+          s.x = goalX;
+          s.y = goalY;
+          s.rot = s.targetRot;
         }
+      }
 
-        if (!node.hasAttribute('data-gear')) {
-          node.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0) rotate(${s.rot.toFixed(1)}deg)`;
-        }
-      });
-    }
-    requestAnimationFrame(step);
-  };
+      if (s.entering) {
+        node.style.opacity = '0';
+      } else if (node.classList.contains('yantra-node--noise') && assembled) {
+        node.style.opacity = '0.22';
+      } else {
+        node.style.opacity = '';
+      }
 
-  if (!reduced) {
-    requestAnimationFrame(step);
+      if (!node.hasAttribute('data-gear')) {
+        node.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0) rotate(${s.rot.toFixed(1)}deg)`;
+      }
+    });
+    if (moving) wakeStage();
   }
+
+  wakeStage();
 }

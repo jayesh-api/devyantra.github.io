@@ -46,7 +46,7 @@ if (grid) {
           ${bandsSvg(c.palette)}
           <div class="content" style="display:flex;align-items:flex-end;justify-content:space-between;width:100%;">
             <span class="status-pill status-pill--upcoming">${c.pill}</span>
-            <div style="width:110px;height:90px;display:grid;place-items:center;">
+            <div class="lift-on-hover" style="width:110px;height:90px;display:grid;place-items:center;" data-reveal ${c.visual === 'rocket' ? 'data-cursor-label="launch"' : ''}>
               ${COMPUTER_SVGS[c.visual]}
             </div>
           </div>

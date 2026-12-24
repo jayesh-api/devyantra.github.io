@@ -1,0 +1,267 @@
+/* DevYantra Design System — Playful motion layer (Sections 12, 17, 18 & 21)
+   Pre-states only apply to elements that scripts/motion.js has tagged with .reveal-wait,
+   and only when html.motion-ok is set (the visitor has not asked for reduced motion).
+   Without JavaScript every element renders in place. */
+
+/* =========================================================
+   1. Reveal pre-states (released one by one as elements scroll into view)
+   ========================================================= */
+.motion-ok .reveal-wait:is(.sticker, .sticker-card, .word-sticker, .terminal-anim, .chat-anim, [data-reveal]) {
+  opacity: 0;
+}
+
+.motion-ok .dots.reveal-wait i {
+  scale: 0;
+}
+
+.motion-ok .timeline.reveal-wait .timeline__node {
+  transform: scale(0);
+}
+
+.motion-ok .terminal-anim.reveal-wait :is(.term-prompt, .term-cursor) {
+  opacity: 0;
+}
+
+.motion-ok .terminal-anim.reveal-wait .term-line {
+  transform: scaleX(0);
+}
+
+.motion-ok .chat-anim.reveal-wait .chat-lgtm {
+  opacity: 0;
+}
+
+.term-line,
+.chat-lgtm,
+.chat-dot {
+  transform-box: fill-box;
+}
+
+.term-line {
+  transform-origin: 0 50%;
+}
+
+.chat-lgtm {
+  transform-origin: 50% 50%;
+}
+
+.terminal-anim,
+.rocket-anim,
+.chat-anim {
+  cursor: pointer;
+}
+
+/* Highlight chips swipe in like a marker. The fill is one flat colour; the
+   background-image form only exists so its width can animate. */
+.motion-ok .hl--yellow,
+.motion-ok .hl--pill {
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 100%;
+}
+
+.motion-ok .hl--yellow {
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+}
+
+.motion-ok .hl--pill {
+  background-image: linear-gradient(var(--green), var(--green));
+}
+
+.motion-ok .hl--yellow.reveal-wait:not(.word-sticker),
+.motion-ok .hl--pill.reveal-wait:not(.word-sticker) {
+  background-size: 0% 100%;
+}
+
+/* =========================================================
+   2. The one hero moment: noise squiggle draws in, the stage assembles
+   ========================================================= */
+.noise-word {
+  position: relative;
+  display: inline-block;
+}
+
+.noise-word__squiggle {
+  position: absolute;
+  left: 0;
+  bottom: 0.02em;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.noise-word__squiggle path {
+  fill: none;
+  stroke: var(--pink-display);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.noise-word__squiggle path,
+.squiggle-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.noise-word__squiggle path {
+  animation: squiggleDraw 0.6s var(--ease-out) 0.7s both;
+}
+
+.squiggle-draw path {
+  animation: squiggleDraw 0.8s var(--ease-out) 0.3s both;
+}
+
+@keyframes squiggleDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Hover the word "noise" and it gets noisy */
+.motion-ok .noise-word:hover {
+  animation: noiseJitter 0.42s steps(1, end);
+}
+
+@keyframes noiseJitter {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  17% { transform: translate(-2px, 1px) rotate(-2deg); }
+  34% { transform: translate(2px, -1px) rotate(2deg); }
+  51% { transform: translate(-1px, -2px) rotate(-1deg); }
+  68% { transform: translate(1px, 2px) rotate(1.5deg); }
+  85% { transform: translate(-1px, 0) rotate(-0.5deg); }
+  100% { transform: none; }
+}
+
+/* Stage nodes stay hidden until cursor.js takes over (auto-shown after 2s if it never does) */
+.yantra-stage:not(.is-live) .yantra-node {
+  animation: stageFallback 0s linear 2s both;
+}
+
+@keyframes stageFallback {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.yantra-node {
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.hero-fade {
+  animation: heroFade 0.4s var(--ease-out) 0.9s both;
+}
+
+@keyframes heroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* =========================================================
+   3. Stickers, characters & hover lifts
+   ========================================================= */
+.sticker:hover {
+  transform: rotate(var(--tilt, -6deg)) scale(1.05);
+}
+
+/* Illustrations that hop when their card is hovered */
+.lift-on-hover {
+  transition: transform 0.25s var(--ease-pop);
+}
+
+.card:hover .lift-on-hover,
+.sticker-card:hover .lift-on-hover,
+.audience-card:hover .lift-on-hover {
+  transform: translateY(-8px) rotate(-3deg);
+}
+
+/* Join pill: the arrow nudges toward where you are going */
+.join-pill .round-btn svg {
+  transition: transform 0.2s var(--ease-pop);
+}
+
+.join-pill:hover .round-btn svg {
+  transform: translateX(3px);
+}
+
+/* Link underline turns into a squiggle on hover */
+.btn--link:hover::after {
+  height: 6px;
+  bottom: 6px;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q 4 0 8 3 T 16 3' fill='none' stroke='%23FF5A87' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x 0 50% / 16px 6px;
+}
+
+.motion-ok .btn--link:hover::after {
+  animation: linkWave 0.5s linear 1;
+}
+
+@keyframes linkWave {
+  from { background-position-x: 0; }
+  to { background-position-x: 16px; }
+}
+
+/* =========================================================
+   4. Word-sticker headline (Section 21)
+   ========================================================= */
+.word-stickers {
+  line-height: 1.2;
+}
+
+.word-stickers .word-sticker {
+  font-size: inherit;
+}
+
+.word-stickers .word-sticker.hl--pill {
+  padding: 0.02em 0.42em;
+}
+
+/* =========================================================
+   5. Wave dividers (Section 18), inserted by motion.js between
+      sections with different backgrounds. Background = section above,
+      wave fill (currentColor) = section below.
+   ========================================================= */
+.wave-sep {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 40px;
+  margin-block: -1px;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.wave-sep svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wave-sep--flip svg {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 768px) {
+  .wave-sep {
+    height: 56px;
+  }
+}
+
+/* =========================================================
+   6. Audience cards: each audience shape is now its character sticker
+   ========================================================= */
+.audience-card__shape.sticker {
+  width: auto;
+  height: auto;
+  margin: -14px 0 -10px -14px;
+  --size: 96px;
+}
+
+/* =========================================================
+   7. Reduced motion: everything renders in place
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .noise-word__squiggle path,
+  .squiggle-draw path,
+  .hero-fade {
+    animation: none;
+  }
+}

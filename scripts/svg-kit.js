@@ -31,65 +31,82 @@ export const FACES = {
 let uidCounter = 0;
 const uid = (prefix) => `${prefix}-${++uidCounter}`;
 
-export function stickerSvg(character = 'ping', { mood, decorative = true, label } = {}) {
-  const aria = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${label || character}"`;
-  const id = uid(character);
-
-  if (character === 'ping') {
-    const face = FACES[mood || 'happy'];
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${aria}>
-      <defs><circle id="${id}" cx="100" cy="100" r="64"/></defs>
-      <use href="#${id}" fill="#E3E8F0" stroke="#E3E8F0" stroke-width="22" stroke-linejoin="round" transform="translate(3 5)"/>
-      <use href="#${id}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
-      <use href="#${id}" fill="#FF5A87"/>
-      <g transform="translate(4 -2)">${face}</g>
-    </svg>`;
-  }
-
-  if (character === 'pixel') {
-    const face = FACES[mood || 'sad'];
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${aria}>
-      <defs><rect id="${id}" x="40" y="40" width="120" height="120" rx="34" transform="rotate(12 100 100)"/></defs>
-      <use href="#${id}" fill="#E3E8F0" stroke="#E3E8F0" stroke-width="22" stroke-linejoin="round" transform="translate(3 5)"/>
-      <use href="#${id}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
-      <use href="#${id}" fill="#4D8DFF"/>
-      <g transform="translate(-2 2) rotate(12 100 100)">${face}</g>
-    </svg>`;
-  }
-
-  if (character === 'quad') {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${aria}>
-      <defs><path id="${id}" d="M46 154V50A104 104 0 0 1 150 154Z"/></defs>
-      <use href="#${id}" fill="#E3E8F0" stroke="#E3E8F0" stroke-width="34" stroke-linejoin="round" transform="translate(3 5)"/>
-      <use href="#${id}" fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"/>
-      <use href="#${id}" fill="#FFC53D" stroke="#FFC53D" stroke-width="12" stroke-linejoin="round"/>
+// Quad's default face: googly eyes that follow the cursor (section 17.1, "focused")
+const QUAD_FOCUSED_FACE = `
       <circle cx="80" cy="108" r="12" fill="#fff"/>
       <circle cx="116" cy="100" r="12" fill="#fff"/>
       <circle data-pupil="true" data-max="4.5" cx="84" cy="105" r="5.5" fill="#14123A"/>
       <circle data-pupil="true" data-max="4.5" cx="120" cy="97" r="5.5" fill="#14123A"/>
-      <path d="M90 134h16" fill="none" stroke="#14123A" stroke-width="7" stroke-linecap="round"/>
+      <path d="M90 134h16" fill="none" stroke="#14123A" stroke-width="7" stroke-linecap="round"/>`;
+
+/**
+ * Face markup for a character's [data-face] group. Used by stickerSvg and by the
+ * motion layer when a character reacts (poke, hover).
+ */
+export function faceMarkup(character, mood) {
+  if (character === 'quad') {
+    if (!mood || mood === 'focused') return QUAD_FOCUSED_FACE;
+    return `<g transform="translate(-3 12)">${FACES[mood] || FACES.happy}</g>`;
+  }
+  return FACES[mood] || FACES.happy;
+}
+
+const DEFAULT_MOOD = { ping: 'happy', pixel: 'sad', quad: 'focused', delta: 'stressed', pulse: 'happy' };
+
+export function stickerSvg(character = 'ping', { mood, decorative = true, label } = {}) {
+  const aria = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${label || character}"`;
+  const id = uid(character);
+  const m = mood || DEFAULT_MOOD[character] || 'happy';
+  const data = `data-character="${character}" data-mood="${m}"`;
+  const face = faceMarkup(character, m);
+
+  if (character === 'ping') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${data} ${aria}>
+      <defs><circle id="${id}" cx="100" cy="100" r="64"/></defs>
+      <use href="#${id}" fill="#E3E8F0" stroke="#E3E8F0" stroke-width="22" stroke-linejoin="round" transform="translate(3 5)"/>
+      <use href="#${id}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
+      <use href="#${id}" fill="#FF5A87"/>
+      <g data-face transform="translate(4 -2)">${face}</g>
+    </svg>`;
+  }
+
+  if (character === 'pixel') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${data} ${aria}>
+      <defs><rect id="${id}" x="40" y="40" width="120" height="120" rx="34" transform="rotate(12 100 100)"/></defs>
+      <use href="#${id}" fill="#E3E8F0" stroke="#E3E8F0" stroke-width="22" stroke-linejoin="round" transform="translate(3 5)"/>
+      <use href="#${id}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
+      <use href="#${id}" fill="#4D8DFF"/>
+      <g data-face transform="translate(-2 2) rotate(12 100 100)">${face}</g>
+    </svg>`;
+  }
+
+  if (character === 'quad') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${data} ${aria}>
+      <defs><path id="${id}" d="M46 154V50A104 104 0 0 1 150 154Z"/></defs>
+      <use href="#${id}" fill="#E3E8F0" stroke="#E3E8F0" stroke-width="34" stroke-linejoin="round" transform="translate(3 5)"/>
+      <use href="#${id}" fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"/>
+      <use href="#${id}" fill="#FFC53D" stroke="#FFC53D" stroke-width="12" stroke-linejoin="round"/>
+      <g data-face>${face}</g>
     </svg>`;
   }
 
   if (character === 'delta') {
-    const face = FACES[mood || 'stressed'];
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${aria}>
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${data} ${aria}>
       <defs><path id="${id}" d="M100 42L160 152H40Z"/></defs>
       <use href="#${id}" fill="#E3E8F0" stroke="#E3E8F0" stroke-width="36" stroke-linejoin="round" transform="translate(3 5)"/>
       <use href="#${id}" fill="#fff" stroke="#fff" stroke-width="36" stroke-linejoin="round"/>
       <use href="#${id}" fill="#3FDC96" stroke="#3FDC96" stroke-width="14" stroke-linejoin="round"/>
-      <g transform="translate(-2 26)">${face}</g>
+      <g data-face transform="translate(-2 26)">${face}</g>
     </svg>`;
   }
 
   // pulse (heart)
-  const face = FACES[mood || 'happy'];
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${aria}>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ${data} ${aria}>
     <defs><path id="${id}" d="M100 162C34 118 30 62 70 50C88 45 100 58 100 70C100 58 112 45 130 50C170 62 166 118 100 162Z"/></defs>
     <use href="#${id}" fill="#E3E8F0" stroke="#E3E8F0" stroke-width="28" stroke-linejoin="round" transform="translate(3 5)"/>
     <use href="#${id}" fill="#fff" stroke="#fff" stroke-width="28" stroke-linejoin="round"/>
     <use href="#${id}" fill="#FF5A87" stroke="#FF5A87" stroke-width="6" stroke-linejoin="round"/>
-    <g transform="translate(-2 -6)">${face}</g>
+    <g data-face transform="translate(-2 -6)">${face}</g>
   </svg>`;
 }
 
@@ -145,14 +162,14 @@ export const COMPUTER_SVGS = {
       <rect x="28" y="148" width="30" height="10" rx="5" fill="#FF5A87"/>
     </g>
   </svg>`,
-  terminal: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" role="img" aria-label="Terminal window">
+  terminal: `<svg class="terminal-anim" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" role="img" aria-label="Terminal window">
     <rect x="20" y="20" width="224" height="164" rx="22" fill="#FF5A87"/>
     <rect x="8" y="8" width="224" height="164" rx="22" fill="#14123A"/>
     <circle cx="32" cy="30" r="6.5" fill="#FF5A87"/><circle cx="52" cy="30" r="6.5" fill="#FFC53D"/><circle cx="72" cy="30" r="6.5" fill="#3FDC96"/>
-    <path d="M30 72l14 10-14 10" fill="none" stroke="#3FDC96" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="56" y="77" width="74" height="10" rx="5" fill="#FFF9ED"/>
-    <rect x="30" y="106" width="120" height="10" rx="5" fill="#5B4B8A"/><rect x="30" y="126" width="84" height="10" rx="5" fill="#5B4B8A"/>
-    <rect x="30" y="146" width="14" height="18" rx="3" fill="#FFC53D"/>
+    <path class="term-prompt" d="M30 72l14 10-14 10" fill="none" stroke="#3FDC96" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="term-line term-line--cmd" x="56" y="77" width="74" height="10" rx="5" fill="#FFF9ED"/>
+    <rect class="term-line term-line--out" x="30" y="106" width="120" height="10" rx="5" fill="#5B4B8A"/><rect class="term-line term-line--out" x="30" y="126" width="84" height="10" rx="5" fill="#5B4B8A"/>
+    <rect class="term-cursor" x="30" y="146" width="14" height="18" rx="3" fill="#FFC53D"/>
   </svg>`,
   laptop: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170" role="img" aria-label="Laptop showing the DevYantra shapes">
     <rect x="50" y="10" width="180" height="118" rx="16" fill="#14123A"/>
@@ -183,7 +200,7 @@ export const COMPUTER_SVGS = {
       <circle cx="196" cy="84" r="13" fill="#FF5A87"/><circle cx="236" cy="84" r="13" fill="#FFC53D"/>
     </g>
   </svg>`,
-  rocket: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" role="img" aria-label="Rocket built from the brand shapes">
+  rocket: `<svg class="rocket-anim" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" role="img" aria-label="Rocket built from the brand shapes">
     <defs><clipPath id="rocket-body-kit"><path d="M80 14C112 46 114 100 108 168H52C46 100 48 46 80 14Z"/></clipPath></defs>
     <path d="M62 166H98L80 206Z" fill="#FF5A87" stroke="#FF5A87" stroke-width="8" stroke-linejoin="round"/>
     <path d="M70 166H90L80 186Z" fill="#FFC53D" stroke="#FFC53D" stroke-width="4" stroke-linejoin="round"/>
@@ -251,15 +268,15 @@ export const COMMUNITY_SVGS = {
     <rect x="176" y="14" width="76" height="52" rx="26" fill="#14123A"/>
     <text x="214" y="47" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="18" fill="#FFF9ED">+You</text>
   </svg>`,
-  chat: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="Chat bubbles with a typing indicator and an LGTM reaction">
+  chat: `<svg class="chat-anim" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="Chat bubbles with a typing indicator and an LGTM reaction">
     <rect x="10" y="10" width="170" height="70" rx="26" fill="#FF5A87"/>
     <path d="M34 72L28 100L68 76Z" fill="#FF5A87" stroke="#FF5A87" stroke-width="6" stroke-linejoin="round"/>
-    <circle cx="64" cy="45" r="7" fill="#14123A"/><circle cx="94" cy="45" r="7" fill="#14123A"/><circle cx="124" cy="45" r="7" fill="#14123A"/>
+    <circle class="chat-dot" cx="64" cy="45" r="7" fill="#14123A"/><circle class="chat-dot" cx="94" cy="45" r="7" fill="#14123A"/><circle class="chat-dot" cx="124" cy="45" r="7" fill="#14123A"/>
     <rect x="100" y="104" width="190" height="62" rx="24" fill="#CFE0FF"/>
     <path d="M262 160L272 184L232 164Z" fill="#CFE0FF" stroke="#CFE0FF" stroke-width="6" stroke-linejoin="round"/>
     <rect x="122" y="122" width="110" height="9" rx="4.5" fill="#14123A"/><rect x="122" y="140" width="72" height="9" rx="4.5" fill="#5B4B8A"/>
-    <g transform="translate(232 88) rotate(-8)"><rect x="-36" y="-14" width="72" height="28" rx="14" fill="#3FDC96"/>
-    <text x="0" y="5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="13" fill="#14123A">LGTM</text></g>
+    <g transform="translate(232 88) rotate(-8)"><g class="chat-lgtm"><rect x="-36" y="-14" width="72" height="28" rx="14" fill="#3FDC96"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="13" fill="#14123A">LGTM</text></g></g>
   </svg>`,
   ticket: (day = '14', month = 'Dec') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" role="img" aria-label="Event ticket for ${day} ${month}">
     <g transform="translate(20 22) rotate(-6 130 60)">

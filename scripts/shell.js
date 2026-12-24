@@ -2,6 +2,7 @@
 import { gearSvg, UI_ICONS } from './svg-kit.js';
 import { LINKS } from './data.js';
 import { initCursorSystem } from './cursor.js';
+import { initMotion } from './motion.js';
 
 export function showToast(message) {
   let stack = document.querySelector('.toast-stack');
@@ -25,14 +26,6 @@ export function showToast(message) {
 }
 
 export function initShell({ activePage = 'home', basePath = '.' } = {}) {
-  // Compact footer overrides (loaded after the page stylesheets so they win)
-  if (!document.querySelector('link[href*="footer-compact.css"]')) {
-    const footerCss = document.createElement('link');
-    footerCss.rel = 'stylesheet';
-    footerCss.href = `${basePath}/styles/footer-compact.css`;
-    document.head.appendChild(footerCss);
-  }
-
   const navItems = [
     { id: 'events', label: 'Events & hackathons', href: `${basePath}/events/` },
     { id: 'community', label: 'Community', href: `${basePath}/community/` },
@@ -48,7 +41,7 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
       <div class="container">
         <nav class="nav-bar" aria-label="Main navigation">
           <a class="nav-logo" href="${basePath}/" aria-label="DevYantra home" data-cursor-label="home">
-            <img class="nav-logo__img" src="${basePath}/assets/brand/devyantra-lockup-nav.png" alt="DevYantra" width="164" height="38">
+            <img class="nav-logo__img" src="${basePath}/assets/web/devyantra-lockup-nav.png" alt="DevYantra" width="164" height="38" fetchpriority="high">
           </a>
 
           <div class="nav-desktop">
@@ -106,7 +99,7 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
     sheet.innerHTML = `
       <div class="mobile-sheet__head">
         <a class="nav-logo" href="${basePath}/">
-          <img class="nav-logo__img" src="${basePath}/assets/brand/devyantra-lockup-nav.png" alt="DevYantra" width="164" height="38">
+          <img class="nav-logo__img" src="${basePath}/assets/web/devyantra-lockup-nav.png" alt="DevYantra" width="164" height="38">
         </a>
         <button class="detail-panel__close" type="button" aria-label="Close menu">
           ${UI_ICONS.close}
@@ -185,6 +178,15 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
     requestAnimationFrame(() => {
       sheet.dataset.open = 'true';
       closeBtn?.focus({ preventScroll: true });
+      // Links drop in one after another as the sheet slides down
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sheet.querySelectorAll('.mobile-sheet__link').forEach((link, i) => {
+          link.animate(
+            [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 240, delay: 120 + i * 45, easing: 'cubic-bezier(.34, 1.56, .64, 1)', fill: 'backwards' }
+          );
+        });
+      }
     });
   });
 
@@ -208,7 +210,7 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="${basePath}/" style="display:inline-block" aria-label="DevYantra home">
-              <img class="footer-lockup" src="${basePath}/assets/brand/devyantra-lockup-reversed.png" alt="DevYantra — Build together, ship together." width="260" height="86">
+              <img class="footer-lockup" src="${basePath}/assets/web/devyantra-lockup-reversed.png" alt="DevYantra — Build together, ship together." width="260" height="86" loading="lazy" decoding="async">
             </a>
             <p class="meta-text" style="color:var(--blue-soft);max-width:34ch;">
               A community hosting hackathons, workshops, and build sprints for developers and students.
@@ -240,7 +242,12 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
 
         <div class="footer-bottom">
           <span>© 2026 DevYantra · Built together, shipped together.</span>
-          <span>devyantra.co · Made with flat shapes &amp; clean code</span>
+          <button class="to-top" type="button" data-cursor-label="liftoff">
+            Back to top
+            <span class="to-top__pad" aria-hidden="true">
+              <svg class="to-top__rocket" viewBox="0 0 160 220"><path d="M62 166H98L80 206Z" fill="#FF5A87"/><path d="M54 118C30 124 18 146 18 176C38 172 54 162 54 154Z" fill="#FFC53D"/><path d="M106 118C130 124 142 146 142 176C122 172 106 162 106 154Z" fill="#FFC53D"/><path d="M80 14C112 46 114 100 108 168H52C46 100 48 46 80 14Z" fill="#4D8DFF"/><circle cx="80" cy="96" r="19" fill="#FFF9ED"/><circle cx="80" cy="96" r="12" fill="#FF5A87"/></svg>
+            </span>
+          </button>
         </div>
       </div>
 
@@ -256,7 +263,22 @@ export function initShell({ activePage = 'home', basePath = '.' } = {}) {
         </div>
       </div>
     `;
+
+    // Back to top: the rocket lifts off, then the page glides up after it
+    const toTop = footerMount.querySelector('.to-top');
+    toTop?.addEventListener('click', () => {
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      toTop.classList.remove('is-launching');
+      void toTop.offsetWidth;
+      toTop.classList.add('is-launching');
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+        // Keyboard users land back at the top of the page, not on a button far below
+        headerMount?.querySelector('.nav-logo')?.focus({ preventScroll: true });
+      }, still ? 0 : 260);
+    });
   }
 
   initCursorSystem();
+  initMotion();
 }

@@ -13,6 +13,13 @@
   <link rel="stylesheet" href="../styles/tokens.css">
   <link rel="stylesheet" href="../styles/components.css">
   <link rel="stylesheet" href="../styles/pages.css">
+  <link rel="stylesheet" href="../styles/motion.css">
+  <link rel="modulepreload" href="../scripts/events.js">
+  <link rel="modulepreload" href="../scripts/shell.js">
+  <link rel="modulepreload" href="../scripts/cursor.js">
+  <link rel="modulepreload" href="../scripts/motion.js">
+  <link rel="modulepreload" href="../scripts/svg-kit.js">
+  <link rel="modulepreload" href="../scripts/data.js">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,8 +40,8 @@
 
           <div style="display:flex;align-items:center;justify-content:flex-end;gap:var(--space-4);" aria-hidden="true">
             <div class="sticker" style="--tilt:-8deg;--size:104px;" id="events-hero-sticker"></div>
-            <svg width="110" height="50" viewBox="0 0 110 50" fill="none">
-              <path d="M6 28 Q 22 2 38 28 T 70 28 T 102 28" stroke="#FF5A87" stroke-width="7" stroke-linecap="round"/>
+            <svg class="squiggle-draw" width="110" height="50" viewBox="0 0 110 50" fill="none">
+              <path pathLength="1" d="M6 28 Q 22 2 38 28 T 70 28 T 102 28" stroke="#FF5A87" stroke-width="7" stroke-linecap="round"/>
             </svg>
           </div>
         </div>

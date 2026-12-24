@@ -13,6 +13,14 @@
   <link rel="stylesheet" href="./styles/tokens.css">
   <link rel="stylesheet" href="./styles/components.css">
   <link rel="stylesheet" href="./styles/pages.css">
+  <link rel="stylesheet" href="./styles/motion.css">
+  <link rel="modulepreload" href="./scripts/home.js">
+  <link rel="modulepreload" href="./scripts/shell.js">
+  <link rel="modulepreload" href="./scripts/cursor.js">
+  <link rel="modulepreload" href="./scripts/motion.js">
+  <link rel="modulepreload" href="./scripts/svg-kit.js">
+  <link rel="modulepreload" href="./scripts/data.js">
+  <link rel="modulepreload" href="./scripts/console.js">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +41,7 @@
             </div>
 
             <h1 class="t-display hero-enter hero-enter--d1">
-              Every great idea starts as <span class="accent-pink">noise</span> in someone’s head.
+              Every great idea starts as <span class="accent-pink noise-word" data-cursor-label="shh">noise<svg class="noise-word__squiggle" viewBox="0 0 130 10" aria-hidden="true"><path pathLength="1" d="M2 5 Q 8.3 1 14.6 5 T 27.2 5 T 39.8 5 T 52.4 5 T 65 5 T 77.6 5 T 90.2 5 T 102.8 5 T 115.4 5 T 128 5"/></svg></span> in someone’s head.
             </h1>
 
             <p class="lede hero-enter hero-enter--d2">
@@ -58,7 +66,7 @@
           </div>
 
           <!-- Interactive Noise -> Machine Cursor Stage -->
-          <div class="yantra-stage hero-enter hero-enter--d2" id="yantra-stage" aria-label="Interactive DevYantra shapes playground">
+          <div class="yantra-stage" id="yantra-stage" aria-label="Interactive DevYantra shapes playground">
             <div class="yantra-node yantra-node--noise" data-base-rot="-8" style="left:60%;top:2%;width:82px;">
               <svg viewBox="0 0 100 40" fill="none" aria-hidden="true">
                 <path d="M6 24 Q 20 -2 34 24 T 62 24 T 90 24" stroke="#FF5A87" stroke-width="7" stroke-linecap="round"/>
@@ -166,7 +174,7 @@
               </div>
             </div>
 
-            <button type="button" class="yantra-stage__hint" id="yantra-stage-toggle" data-assembled="false" data-cursor-label="click">
+            <button type="button" class="yantra-stage__hint hero-fade" id="yantra-stage-toggle" data-assembled="false" data-cursor-label="click">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               Drag shapes or assemble machine
             </button>
@@ -188,9 +196,7 @@
         <div class="audience-grid" id="audience-slider" role="region" aria-label="Who DevYantra is for">
           <article class="audience-card audience-card--dev" data-cursor-accent="blue">
             <div>
-              <div class="audience-card__shape" aria-hidden="true">
-                <div style="width:54px;height:54px;background:var(--blue);border-radius:28%;transform:rotate(-8deg);"></div>
-              </div>
+              <div class="audience-card__shape sticker" style="--tilt:-8deg;" data-character-mount="pixel" aria-hidden="true"></div>
               <h3 class="t-h3" style="margin-top:var(--space-4);">For developers</h3>
               <p style="margin-top:var(--space-2);color:var(--ink);">
                 Focused weekend build nights, deep technical conversations, and peers who care about working code over buzzwords.
@@ -204,11 +210,7 @@
 
           <article class="audience-card audience-card--student" data-cursor-accent="green">
             <div>
-              <div class="audience-card__shape" aria-hidden="true">
-                <svg width="58" height="58" viewBox="0 0 100 100">
-                  <polygon points="50,12 92,88 8,88" fill="#3FDC96" stroke="#3FDC96" stroke-width="10" stroke-linejoin="round"/>
-                </svg>
-              </div>
+              <div class="audience-card__shape sticker" style="--tilt:6deg;" data-character-mount="delta" aria-hidden="true"></div>
               <h3 class="t-h3" style="margin-top:var(--space-4);">For students</h3>
               <p style="margin-top:var(--space-2);color:var(--ink);">
                 No experience needed. Bring curiosity, find teammates before hackathons begin, and learn by shipping alongside builders.
@@ -222,9 +224,7 @@
 
           <article class="audience-card audience-card--company" data-cursor-accent="yellow">
             <div>
-              <div class="audience-card__shape" aria-hidden="true">
-                <div style="width:54px;height:54px;background:var(--yellow);border-radius:6px 100% 6px 6px;"></div>
-              </div>
+              <div class="audience-card__shape sticker" style="--tilt:-5deg;" data-character-mount="quad" aria-hidden="true"></div>
               <h3 class="t-h3" style="margin-top:var(--space-4);">For companies</h3>
               <p style="margin-top:var(--space-2);color:var(--ink);">
                 Want to host a hackathon, developer workshop, or product challenge? We handle end-to-end execution and authentic turnout.
@@ -301,7 +301,25 @@
             </div>
           </div>
 
-          <div class="spotlight__visual" id="home-spotlight-visual"></div>
+          <div class="spotlight__visual">
+            <div class="term" data-terminal>
+              <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>devyantra@community: ~</span></div>
+              <div class="term__out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+              <form class="term__form" autocomplete="off">
+                <label class="sr-only" for="term-input">Type a command</label>
+                <span class="term__ps" aria-hidden="true">$</span>
+                <input class="term__input" id="term-input" type="text" maxlength="60" spellcheck="false" autocapitalize="off" placeholder="type help and press enter">
+              </form>
+              <div class="term__chips">
+                <button type="button" class="term__chip" data-cmd="status">status</button>
+                <button type="button" class="term__chip" data-cmd="events">events</button>
+                <button type="button" class="term__chip" data-cmd="join">join</button>
+                <button type="button" class="term__chip" data-cmd="team">team</button>
+                <button type="button" class="term__chip" data-cmd="ship">ship</button>
+              </div>
+            </div>
+            <div class="term__buddy sticker" style="--tilt:10deg;" data-character-mount="ping" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -311,8 +329,12 @@
       <div class="container">
         <div class="join-band__wrap">
           <div class="join-band__copy">
-            <h2 class="t-h1">
-              Build with <span class="hl hl--pill">people</span> who ship.
+            <h2 class="t-h1 word-stickers">
+              <span class="word-sticker" style="--tilt:-4deg;">Build</span>
+              <span class="word-sticker" style="--tilt:3deg;">with</span>
+              <span class="word-sticker hl hl--pill" style="--tilt:-2deg;">people</span>
+              <span class="word-sticker" style="--tilt:5deg;">who</span>
+              <span class="word-sticker" style="--tilt:-3deg;">ship.</span>
             </h2>
             <p class="lede">
               Hop into the WhatsApp community, follow our updates on Instagram, and be there on day one when our first build sprint drops.

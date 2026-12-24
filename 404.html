@@ -11,6 +11,12 @@
   <link rel="stylesheet" href="./styles/tokens.css">
   <link rel="stylesheet" href="./styles/components.css">
   <link rel="stylesheet" href="./styles/pages.css">
+  <link rel="stylesheet" href="./styles/motion.css">
+  <link rel="modulepreload" href="./scripts/shell.js">
+  <link rel="modulepreload" href="./scripts/cursor.js">
+  <link rel="modulepreload" href="./scripts/motion.js">
+  <link rel="modulepreload" href="./scripts/svg-kit.js">
+  <link rel="modulepreload" href="./scripts/data.js">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,7 +54,7 @@
     if (mount) {
       mount.innerHTML = `
         <div class="sticker" style="--tilt:-8deg;--size:150px;">${stickerSvg('delta', { mood: 'stressed', decorative: false, label: 'Delta looking stressed by a 404 bug' })}</div>
-        <div style="width:150px;">${COMPUTER_SVGS.brackets}</div>
+        <div style="width:150px;" data-reveal>${COMPUTER_SVGS.brackets}</div>
       `;
     }
   </script>

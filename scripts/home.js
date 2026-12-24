@@ -1,8 +1,9 @@
 // DevYantra — Home Page Hydration & Interactive Hero Wiring
 import { LINKS } from './data.js';
-import { COMPUTER_SVGS, COMMUNITY_SVGS, stickerSvg, UI_ICONS } from './svg-kit.js';
+import { COMMUNITY_SVGS, stickerSvg, UI_ICONS } from './svg-kit.js';
 import { initShell } from './shell.js';
 import { initHeroYantraStage } from './cursor.js';
+import { initConsole } from './console.js';
 
 initShell({ activePage: 'home', basePath: '.' });
 
@@ -10,6 +11,11 @@ initShell({ activePage: 'home', basePath: '.' });
 const heroStage = document.getElementById('yantra-stage');
 const machineChip = document.getElementById('hero-machine-chip');
 initHeroYantraStage(heroStage, machineChip ? [machineChip] : []);
+
+// 1a. Audience characters (Section 7: each audience owns a shape, shown with the happy face)
+document.querySelectorAll('[data-character-mount]').forEach((mount) => {
+  mount.innerHTML = stickerSvg(mount.dataset.characterMount, { mood: 'happy' });
+});
 
 // 1b. Wire Mobile Horizontal Audience Slider + Pager Dots
 const audienceSlider = document.getElementById('audience-slider');
@@ -76,34 +82,14 @@ if (comingSoonMount) {
   `;
 }
 
-// 3. Populate Ink Coming Soon Visual
-const spotlightVisual = document.getElementById('home-spotlight-visual');
-if (spotlightVisual) {
-  spotlightVisual.innerHTML = `
-    <div style="display:grid;gap:24px;width:100%;max-width:380px;">
-      <div class="sticker-card" style="--tilt:-3deg;width:100%;max-width:340px;">
-        <div class="sticker-card__cover" style="aspect-ratio:16/10;background:var(--cream);padding:16px;display:grid;place-items:center;">
-          <div style="width:128px;">${COMPUTER_SVGS.rocket}</div>
-          <span class="sticker-card__badge">Coming soon</span>
-        </div>
-        <div class="sticker-card__title">First hackathon &amp; meetup dates</div>
-      </div>
-
-      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <div class="sticker" style="--tilt:-8deg;--size:86px;" data-cursor-label="hello" data-cursor-accent="pink">
-          ${stickerSvg('ping', { mood: 'wow' })}
-        </div>
-        <div style="width:180px;">${COMPUTER_SVGS.terminal}</div>
-      </div>
-    </div>
-  `;
-}
+// 3. Terminal in the ink section
+initConsole(document.querySelector('[data-terminal]'), { basePath: '.' });
 
 // 4. Populate Join Pill + Avatar Stack + Social Links
 const joinVisualMount = document.getElementById('home-join-visual');
 if (joinVisualMount) {
   joinVisualMount.innerHTML = `
-    <div style="width:240px;">${COMMUNITY_SVGS.avatarStack}</div>
+    <div style="width:240px;" data-reveal>${COMMUNITY_SVGS.avatarStack}</div>
     <a class="join-pill" href="./join/" data-magnetic data-cursor-label="join" data-cursor-accent="yellow">
       <span class="sticker" style="--tilt:-10deg">${stickerSvg('ping', { mood: 'happy' })}</span>
       <span class="sticker" style="--tilt:12deg">${stickerSvg('pixel', { mood: 'wink' })}</span>

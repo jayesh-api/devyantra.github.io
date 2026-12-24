@@ -7,7 +7,7 @@ initShell({ activePage: 'community', basePath: '..' });
 
 const heroArt = document.getElementById('community-hero-art');
 if (heroArt) {
-  heroArt.innerHTML = `<div style="width:min(320px,100%);">${COMMUNITY_SVGS.crew}</div>`;
+  heroArt.innerHTML = `<div style="width:min(320px,100%);" data-reveal>${COMMUNITY_SVGS.crew}</div>`;
 }
 
 const heroActions = document.getElementById('community-hero-actions');
@@ -26,7 +26,7 @@ const channelsMount = document.getElementById('community-channels-grid');
 if (channelsMount) {
   channelsMount.innerHTML = `
     <article class="channel-card" style="background:var(--white);" data-cursor-accent="green">
-      <div style="width:220px;">${COMMUNITY_SVGS.chat}</div>
+      <div style="width:220px;" data-cursor-label="chat">${COMMUNITY_SVGS.chat}</div>
       <span class="tag-pill tag-pill--green" style="align-self:flex-start;">WhatsApp Community</span>
       <h3 class="t-h3">Main builder group</h3>
       <p style="color:var(--purple);">
@@ -40,7 +40,7 @@ if (channelsMount) {
     </article>
 
     <article class="channel-card" style="background:var(--white);" data-cursor-accent="pink">
-      <div style="width:220px;">${COMMUNITY_SVGS.network}</div>
+      <div style="width:220px;" data-reveal>${COMMUNITY_SVGS.network}</div>
       <span class="tag-pill tag-pill--pink" style="align-self:flex-start;">Instagram · @devyantra.co</span>
       <h3 class="t-h3">Event drops &amp; highlights</h3>
       <p style="color:var(--purple);">

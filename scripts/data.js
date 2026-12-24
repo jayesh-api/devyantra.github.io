@@ -28,6 +28,6 @@ export const TEAM = [
     character: 'pixel',
     shapeLabel: 'Web & interactive craft',
     bio: 'Builds interactive web experiences, playful interfaces, and creative developer tooling for DevYantra.',
-    linkedin: ''
+    linkedin: 'https://www.linkedin.com/in/jayesh-ingle-36083832b/'
   }
 ];

@@ -1658,3 +1658,150 @@ html.has-custom-cursor.cursor-visible .dy-cursor-layer {
     height: 180px;
   }
 }
+
+/* Compact footer (was styles/footer-compact.css, loaded late by JavaScript) */
+.site-footer {
+  padding-block: var(--space-6) var(--space-4);
+}
+
+.footer-grid {
+  gap: var(--space-4);
+}
+
+.footer-lockup {
+  width: min(180px, 100%);
+  margin-bottom: var(--space-2);
+}
+
+.footer-heading {
+  margin-bottom: var(--space-2);
+}
+
+.footer-links {
+  gap: 0;
+}
+
+.footer-link {
+  min-height: 28px;
+}
+
+.footer-bottom {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+}
+
+.footer-gears {
+  transform: scale(0.6);
+  transform-origin: bottom right;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .footer-grid {
+    gap: var(--space-6);
+  }
+
+  .footer-lockup {
+    width: min(200px, 100%);
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-bottom {
+    margin-top: var(--space-6);
+    padding-top: var(--space-3);
+  }
+}
+
+/* =========================================================
+   12. Back to top: a rocket that launches you up the page
+   ========================================================= */
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 5px 5px 5px 16px;
+  border: 2px solid rgba(207, 224, 255, 0.35);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.to-top:hover {
+  border-color: var(--yellow);
+  background: rgba(255, 249, 237, 0.06);
+}
+
+.to-top__pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.to-top__rocket {
+  display: block;
+  width: 16px;
+  height: auto;
+  transition: transform 0.25s var(--ease-pop);
+}
+
+.to-top:hover .to-top__rocket {
+  transform: translateY(-3px);
+}
+
+/* Exhaust puffs appear under the rocket while you hover */
+.to-top__pad::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--yellow);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s, transform 0.25s var(--ease-pop);
+}
+
+.to-top:hover .to-top__pad::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.to-top.is-launching .to-top__rocket {
+  animation: toTopLaunch 0.75s var(--ease-out);
+}
+
+@keyframes toTopLaunch {
+  15% { transform: translateY(2px) rotate(-6deg); }
+  55% { transform: translateY(-34px); opacity: 0; }
+  56% { transform: translateY(28px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top.is-launching .to-top__rocket {
+    animation: none;
+  }
+}
+
+/* Reserve the header's height before scripts fill it in, so the page doesn't jump */
+#site-header:empty {
+  display: block;
+  min-height: var(--nav-height);
+}
