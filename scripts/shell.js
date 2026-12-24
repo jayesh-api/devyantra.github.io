@@ -25,7 +25,71 @@ export function showToast(message) {
   }, 3000);
 }
 
+/**
+ * Swipe rows (.snap-row) get position dots underneath. The dots only show on phones
+ * (CSS), where the row scrolls sideways; tapping one jumps to that card.
+ */
+function initSnapRows() {
+  document.querySelectorAll('.snap-row').forEach((row) => {
+    const cards = Array.from(row.children);
+    if (row.dataset.pager || cards.length < 2) return;
+    row.dataset.pager = 'true';
+
+    const pager = document.createElement('div');
+    pager.className = 'audience-pager snap-pager';
+    pager.innerHTML = cards
+      .map((card, i) => {
+        const title = card.querySelector('h2, h3')?.textContent.trim() || `item ${i + 1}`;
+        const label = `Show ${title}`.replace(/"/g, '&quot;');
+        return `<button type="button" class="audience-pager__dot" aria-label="${label}" aria-current="${i === 0}"></button>`;
+      })
+      .join('');
+    row.after(pager);
+    const dots = Array.from(pager.children);
+
+    const pad = () => parseFloat(getComputedStyle(row).scrollPaddingInlineStart) || 0;
+    let ticking = false;
+    const sync = () => {
+      ticking = false;
+      const left = row.scrollLeft + pad();
+      let best = 0;
+      let bestDiff = Infinity;
+      cards.forEach((card, i) => {
+        const diff = Math.abs(card.offsetLeft - left);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = i;
+        }
+      });
+      // At the far end the last card may not reach the snap edge; still mark it
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) best = cards.length - 1;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === best)));
+    };
+
+    row.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(sync);
+        }
+      },
+      { passive: true }
+    );
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        row.scrollTo({ left: Math.max(0, cards[i].offsetLeft - pad()), behavior: still ? 'auto' : 'smooth' });
+      });
+    });
+  });
+}
+
 export function initShell({ activePage = 'home', basePath = '.' } = {}) {
+  // Page scripts render their cards right after initShell(); wire the swipe rows once they have
+  queueMicrotask(initSnapRows);
+
   const navItems = [
     { id: 'events', label: 'Events & hackathons', href: `${basePath}/events/` },
     { id: 'community', label: 'Community', href: `${basePath}/community/` },

@@ -1005,3 +1005,110 @@
   flex-direction: column;
   gap: var(--space-6);
 }
+
+/* =========================================================
+   10. Phones: shorter pages, same content
+   ========================================================= */
+/* A plain vertical stack of cards (used where a group becomes a swipe row on phones) */
+.card-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .hero__grid {
+    gap: var(--space-8);
+  }
+
+  /* Decorative row (dots + "No fluff" chip) is repeated elsewhere; skip it on phones */
+  .hero__meta-row {
+    display: none;
+  }
+
+  .yantra-stage {
+    min-height: 320px;
+  }
+
+  /* Home "coming soon" card: the sticker peeks over the top corner instead of taking a row */
+  .empty-state {
+    position: relative;
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .empty-state .sticker {
+    position: absolute;
+    top: -30px;
+    right: 16px;
+    --size: 72px !important;
+  }
+
+  .term__out {
+    height: 210px;
+  }
+
+  .join-band__copy .dots,
+  .join-band__visual > [data-reveal] {
+    display: none;
+  }
+
+  /* About: shorter stage pictures */
+  .story-stage__visual {
+    height: 120px;
+  }
+
+  .footer-brand .dots {
+    display: none;
+  }
+
+  /* Card groups that would stack very tall on phones become a swipeable row.
+     The next card peeks in from the edge so it is clear there is more. */
+  .snap-row {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    margin-inline: calc(-1 * var(--page-margin));
+    padding: 8px var(--page-margin) 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-row > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  .snap-pager {
+    margin-top: var(--space-2);
+  }
+}
+
+/* Position dots under a swipe row (only shown on phones) */
+.snap-pager {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .snap-pager {
+    display: flex;
+  }
+}
+
+.on-ink .audience-pager__dot {
+  background: rgba(255, 249, 237, 0.25);
+}
+
+.on-ink .audience-pager__dot[aria-current="true"] {
+  background: var(--cream);
+}

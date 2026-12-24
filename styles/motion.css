@@ -229,10 +229,13 @@
   pointer-events: none;
 }
 
+/* The wave runs 3px past the bottom of its strip, over the next section (same colour).
+   Without the overlap, phones with fractional pixel ratios show a hairline seam. */
 .wave-sep svg {
   display: block;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 3px);
+  margin-bottom: -3px;
 }
 
 .wave-sep--flip svg {
