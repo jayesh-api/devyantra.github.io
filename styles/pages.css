@@ -857,6 +857,175 @@
   }
 }
 
+/* Featured hackathon card */
+.featured-event__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.featured-event__meta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.featured-event__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.featured-event__meta svg {
+  flex-shrink: 0;
+  color: var(--purple);
+}
+
+.featured-event__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--purple);
+}
+
+.featured-event__contact svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.featured-event__contact a,
+.fact-item__link {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.featured-event__visual {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+}
+
+.featured-event__visual > .content {
+  width: min(100%, 320px);
+  padding: var(--space-4);
+}
+
+.featured-event__visual > .content svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Registration panel: pay with the QR, then submit details */
+.register-panel {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 960px) {
+  .register-panel__body {
+    grid-template-columns: minmax(260px, 0.75fr) 1.25fr;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Full-screen sheet on phones: outline its top edge so it reads apart from the page behind */
+  .register-panel {
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+  }
+
+  .register-panel .detail-panel__facts {
+    background: var(--white);
+  }
+}
+
+.pay-card {
+  background: var(--yellow-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+@media (min-width: 960px) {
+  .pay-card {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-4));
+  }
+}
+
+.pay-card__qr {
+  align-self: center;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin-block: var(--space-2);
+  padding: var(--space-2);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+}
+
+.pay-card .btn {
+  align-self: center;
+}
+
+.pay-card__tip {
+  text-align: center;
+  align-self: center;
+  max-width: 32ch;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 560px) {
+  .form-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid--two .field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.register-panel .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+.register-done {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
 /* =========================================================
    7. Community Page
    ========================================================= */

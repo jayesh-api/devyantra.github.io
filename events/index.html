@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Events &amp; hackathons — DevYantra</title>
-  <meta name="description" content="Upcoming DevYantra hackathons and developer events — coming soon. Get notified when the first dates drop.">
+  <meta name="description" content="DevYantra hackathons and developer events. Register for the Cafe Meetup &amp; Buildathon on 27 December 2026, 2 PM IST.">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/brand/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,10 +31,10 @@
       <div class="container">
         <div class="page-hero__grid">
           <div style="display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start;">
-            <span class="status-pill status-pill--upcoming">Coming soon</span>
+            <span class="status-pill status-pill--upcoming" id="events-hero-pill">Coming soon</span>
             <h1 class="t-h1">Events &amp; <span class="hl hl--yellow">hackathons</span></h1>
             <p class="lede">
-              Our very first hackathons, workshops, and build sprints are in the works. Get notified when dates open or reach out if your company wants to host one with us.
+              Our first buildathon is on the calendar, with more hackathons, workshops, and build sprints in the works. Register below, get notified when new dates open, or reach out if your company wants to host one with us.
             </p>
           </div>
 
@@ -48,8 +48,13 @@
       </div>
     </section>
 
+    <!-- Featured hackathon + registration panel (rendered from EVENTS in data.js) -->
+    <section class="events-zone section--cream" id="hackathon" style="padding-block:var(--space-4) 0;">
+      <div class="container" id="featured-event"></div>
+    </section>
+
     <!-- Coming Soon State for Both Hackathons & Events -->
-    <section class="events-zone section--cream" id="upcoming-zone" style="padding-top:var(--space-4);">
+    <section class="events-zone section--cream" id="upcoming-zone">
       <div class="container">
         <div class="grid-2 snap-row" id="coming-soon-grid"></div>
       </div>
