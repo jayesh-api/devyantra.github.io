@@ -938,14 +938,69 @@
 }
 
 @media (max-width: 767px) {
-  /* Full-screen sheet on phones: outline its top edge so it reads apart from the page behind */
+  /* Full-screen sheet on phones, covering the site header */
   .register-panel {
-    border: 2px solid var(--ink);
-    border-bottom: 0;
+    inset: 0;
+    margin: 0;
+    padding-top: 0;
+    border-radius: 0;
+    scroll-padding-top: 96px; /* keeps focused fields clear of the sticky title bar */
   }
 
+  /* Title and close button stay reachable while the long form scrolls */
+  .register-panel .detail-panel__top {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    align-items: center;
+    margin: 0 calc(-1 * var(--page-margin)) var(--space-4);
+    padding: var(--space-3) var(--page-margin);
+    background: var(--cream);
+    border-bottom: 2px solid var(--mist);
+  }
+
+  .register-panel .detail-panel__top .label-soft {
+    display: none;
+  }
+
+  .register-panel .detail-panel__top h2 {
+    font-size: 1.125rem;
+  }
+
+  /* Two compact columns so the payment QR comes up sooner */
   .register-panel .detail-panel__facts {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: var(--space-3);
     background: var(--white);
+  }
+
+  .register-panel .fact-item__icon {
+    display: none;
+  }
+
+  /* Events page: get "Register now" up the screen */
+  .events-hero {
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  /* The event card right below already says registrations are open and what the event is */
+  .events-hero .status-pill,
+  .events-hero .lede {
+    display: none;
+  }
+
+  /* Decorative art; the hero one has an inline display style */
+  .events-hero__art,
+  .featured-event__visual {
+    display: none !important;
+  }
+
+  /* Bigger tap area for the phone links without moving the layout */
+  .featured-event__contact a,
+  .fact-item__link {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
   }
 }
 

@@ -6,8 +6,8 @@ export const LINKS = {
   email: 'hello@devyantra.co'
 };
 
-// Scheduled events. `start` carries the IST offset so the "registrations closed" check
-// is correct for visitors in any time zone. Paths are relative to the site root.
+// Scheduled events. Set `registrationOpen: false` when you close the event's Google Form;
+// registration does not close by itself. Paths are relative to the site root.
 export const EVENTS = [
   {
     id: 'cafe-buildathon-dec-2026',
@@ -19,6 +19,7 @@ export const EVENTS = [
     dateLabel: 'Sunday, 27 December 2026',
     shortDate: { day: '27', month: 'Dec' },
     timeLabel: '2:00 PM IST',
+    registrationOpen: true,
     fee: 49,
     paymentQr: 'assets/web/hackathon-payment-qr.jpg',
     // "For any queries" contact shown on the card and in the registration panel
@@ -26,7 +27,7 @@ export const EVENTS = [
     // Google Form "Devyantra Presents Cafe meetup and buildathon".
     // Entry ids come from the form's pre-filled link; all questions are required there.
     form: {
-      view: 'https://docs.google.com/forms/d/e/1FAIpQLSeOppG1OldqlWegSSxLtXIonPK20Pq8sTJTUQLtXscx4lTYOw/viewform',
+      view: 'https://docs.google.com/forms/d/e/1FAIpQLSeOppG1OldqlWegSSxLtXIonPK20Pq8sTJTUQLtXscx4lTYOw/viewform?usp=header',
       action: 'https://docs.google.com/forms/d/e/1FAIpQLSeOppG1OldqlWegSSxLtXIonPK20Pq8sTJTUQLtXscx4lTYOw/formResponse',
       entries: {
         firstName: 'entry.618323159',

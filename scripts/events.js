@@ -86,7 +86,8 @@ function registerFieldMarkup(f) {
 }
 
 function renderFeaturedEvent(mount, ev) {
-  const isOpen = Date.now() < Date.parse(ev.start);
+  // Follows the Google Form, not the start time. `!== false` keeps it open if a cached data.js lacks the flag.
+  const isOpen = ev.registrationOpen !== false;
   const qrSrc = `../${ev.paymentQr}`;
   const fee = `₹${ev.fee}`;
   const title = escapeHtml(ev.title);
