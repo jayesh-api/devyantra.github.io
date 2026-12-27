@@ -8,6 +8,8 @@ Source code for [devyantra.co](https://devyantra.co), the website of the DevYant
 
 - LinkedIn: [Jayesh Ingle](https://www.linkedin.com/in/jayesh-ingle-36083832b/)
 
+**The domain `devyantra.co` is owned by [Yash Sathe](https://www.linkedin.com/in/yash-sathe-44474726a), not by Jayesh Ingle.** The domain is not covered by the ownership or copyright statements in this file.
+
 ## Copyright
 
 Copyright © 2026 Jayesh Ingle. All rights reserved.
